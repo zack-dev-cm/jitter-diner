@@ -5,3 +5,4 @@ src/fonts/*.license -text -diff
 *.ttf binary
 *.png binary
 *.webp binary
+playtest.html -text -diff linguist-generated=true

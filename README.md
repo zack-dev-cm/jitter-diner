@@ -1,12 +1,12 @@
 # Jitter Diner
 
-**Can your Wi-Fi deliver soup?** Miso has roller skates, a full bowl and ten seconds to reach the last booth. Each delay lifts the floor. You have 2.25 seconds of lid time.
+**Can your Wi-Fi deliver soup?** Miso has roller skates, a full bowl and ten seconds to reach the last booth. A spike in response time lifts the diner floor. You have 2.25 seconds of lid time.
 
-[Download the game file](index.html) and open it in a modern browser. On GitHub, use **Download raw file**. Everything needed to play is inside the HTML.
+[**Play in your browser**](https://zack-dev-cm.github.io/jitter-diner/) · [Beat the 81% replay](https://zack-dev-cm.github.io/jitter-diner/#run=JD1-EAAlAB8APgDtACwAJgA8AGsAOAAnAagAQAAqAHsAJwAmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8__________________8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAk7k) · [Download the offline game](https://github.com/zack-dev-cm/jitter-diner/releases/download/v1.0.0/Jitter-Diner.html) · [14-second demo (MP4)](https://github.com/zack-dev-cm/jitter-diner/releases/download/v1.0.0/Jitter-Diner-demo.mp4)
 
 ![The same 424 ms bump twice. The first run spills soup. The second keeps a full bowl under the lid.](docs/preview.webp)
 
-*Same hill, two attempts. Both arrive at the bump with 100% left. The open bowl leaves with 81%.*
+*The same 424 ms hill, twice. Leave the bowl open and 81% makes it to the table. Cover it and every drop arrives.*
 
 ## First order
 
@@ -31,6 +31,10 @@
 
 [Phone layout](docs/phone.png) · [Shift complete](docs/shift.png) · [Timing advice](docs/timing.png) · [Sample receipt](docs/receipt.png) · [Test report and TinyTroupe reviews](docs/QA.md)
 
+## What changed in playtesting
+
+The second order used to stop every one of 250 simulated runs with a 450 ms response and ±70 ms variation. After moving the cue earlier and adjusting the goal, 247 passed. The [interactive playtest report](https://zack-dev-cm.github.io/jitter-diner/playtest.html) lets you change the simulated response time, compare the phone receipts and read three TinyTroupe reviewers’ critiques. The figures describe scripted trials. Human completion rates remain unknown.
+
 ## Where the hills come from
 
 The five orders use authored timings. You can supply 8–24 numbers in milliseconds, from 0 to 60000. Values are rounded to whole milliseconds. Each reading above the median becomes a hill. Its height tapers off at 110 scene pixels. Slope changes rock the tray. The lid seals the bowl and damps its motion. The simulation advances at 120 ticks per second, including 1,200 travel ticks and at most 270 covered ticks.
@@ -41,7 +45,7 @@ The game has no account, analytics or score server. The browser can store standa
 
 ## Run or change it
 
-The checked-in `index.html` is playable as-is. For a local HTTP server with the optional sampler, use Node.js 20+.
+The [offline kit](https://github.com/zack-dev-cm/jitter-diner/releases/download/v1.0.0/Jitter-Diner-kit.zip) includes the game, source, demo and interactive report. You can also open the checked-in [index.html](index.html) directly. For a local HTTP server with the optional sampler, use Node.js 20+.
 
 ```sh
 npm start
