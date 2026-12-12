@@ -1,0 +1,2484 @@
+{
+  "scope": "Isolated Linux browser testing and simulated reviews. No physical phone or human trial.",
+  "game": "Jitter Diner 1.0.0",
+  "sha256": "602606b323f8ff2d1ea7b5b20525d58cf3af8eaad000592490c5fa4247a91bd8",
+  "file_size_bytes": 361675,
+  "automated_tests": {
+    "node": 24,
+    "browsers": {
+      "chromium": 23,
+      "firefox": 23,
+      "webkit": 23
+    },
+    "retries": 0,
+    "layout_checks_per_engine": 40,
+    "axe_states_per_engine": 10,
+    "repeated_challenges_in_one_webkit_page": 15,
+    "configuration": "Playwright 1.66.0, Chromium and Firefox headless, WebKit GTK on a virtual X display. The WPE runtime failed separately on repeated empty pages.",
+    "live_runs": [
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "input": "emulated touch",
+        "elapsed": 11888,
+        "inputs": [
+          "true",
+          "false",
+          "true",
+          "false"
+        ],
+        "count": 709,
+        "fps": 60,
+        "p95ms": 17,
+        "worst": 17,
+        "over50ms": 0,
+        "score": "100%",
+        "msg": "Served! · 100%",
+        "sound": "true",
+        "net": [],
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "input": "keyboard",
+        "elapsed": 11916,
+        "inputs": [
+          "true",
+          "false",
+          "true",
+          "false"
+        ],
+        "count": 732,
+        "fps": 62,
+        "p95ms": 18,
+        "worst": 25,
+        "over50ms": 0,
+        "score": "100%",
+        "msg": "Served! · 100%",
+        "sound": "true",
+        "net": [],
+        "errors": []
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "input": "keyboard",
+        "elapsed": 11898,
+        "inputs": [
+          "true",
+          "false",
+          "true",
+          "false"
+        ],
+        "count": 668,
+        "fps": 57,
+        "p95ms": 33,
+        "worst": 34,
+        "over50ms": 0,
+        "score": "100%",
+        "msg": "Served! · 100%",
+        "sound": "true",
+        "net": [],
+        "errors": []
+      }
+    ],
+    "scripted_orders_at_183_ms": [
+      [
+        "Café rush",
+        90,
+        "Served! · 100%"
+      ],
+      [
+        "Movie night",
+        84,
+        "Served! · 100%"
+      ],
+      [
+        "Rain check",
+        77,
+        "Served! · 90%"
+      ],
+      [
+        "Last train",
+        73,
+        "Served! · 81%"
+      ],
+      [
+        "Sunrise club",
+        68,
+        "Shift complete! · 76%"
+      ]
+    ],
+    "generated_days": 3653,
+    "delays_in_ticks_for_generated_days": [
+      0,
+      12,
+      22,
+      30
+    ],
+    "consecutive_shift_delays_in_ticks": [
+      0,
+      54
+    ],
+    "trace_replay_cases": 850,
+    "paired_stable_and_spiked_traces": 180,
+    "cross_browser_challenge": [
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "errors": [],
+        "traffic": [],
+        "served": "100%",
+        "tokenBytes": 251,
+        "codeDigest": "a1d81ec68edc08ba464db1178efd2bec06b5a25ed89258a2c03aada5b90a1b6f"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "errors": [],
+        "traffic": [],
+        "replayed": "100%",
+        "served": "75%",
+        "tokenBytes": 251,
+        "codeDigest": "28f1ab259327c97261aa0c852c6be94d3676808062c8bf3c6da09d78b9432f77"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "errors": [],
+        "traffic": [],
+        "replayed": "75%",
+        "served": "100%",
+        "tokenBytes": 251,
+        "codeDigest": "a1d81ec68edc08ba464db1178efd2bec06b5a25ed89258a2c03aada5b90a1b6f"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "errors": [],
+        "traffic": [],
+        "replayed": "100%"
+      }
+    ],
+    "real_tab_switch": {
+      "timer_before_and_after": "8.8s",
+      "cover_before_and_after": "1.77s",
+      "paused": true,
+      "held": false
+    },
+    "additional_chromium_geometry": {
+      "sizes": 60,
+      "states": [
+        "cover",
+        "covered",
+        "release",
+        "feedback"
+      ],
+      "visible_gauges_badges_and_alerts": 780,
+      "overlaps_or_clipping": 0
+    },
+    "earlier_real_time_build": {
+      "sha256": "91ae7932d2f4759d09911e3105c17d769cd499e47f3f72a850ff7d0caa30f1d1",
+      "results": [
+        {
+          "engine": "chromium",
+          "version": "160.0.8195.19",
+          "input": "emulated touch",
+          "elapsed": 12305,
+          "inputs": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "count": 710,
+          "fps": 58,
+          "p95ms": 17,
+          "worst": 350,
+          "over50ms": 1,
+          "score": "100%",
+          "msg": "Served! · 100%",
+          "sound": "true",
+          "net": [],
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "input": "keyboard",
+          "elapsed": 12024,
+          "inputs": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "count": 735,
+          "fps": 62,
+          "p95ms": 17,
+          "worst": 32,
+          "over50ms": 0,
+          "score": "100%",
+          "msg": "Served! · 100%",
+          "sound": "true",
+          "net": [],
+          "errors": []
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0",
+          "input": "keyboard",
+          "elapsed": 11889,
+          "inputs": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "count": 700,
+          "fps": 59,
+          "p95ms": 17,
+          "worst": 33,
+          "over50ms": 0,
+          "score": "100%",
+          "msg": "Served! · 100%",
+          "sound": "true",
+          "net": [],
+          "errors": []
+        }
+      ]
+    }
+  },
+  "balance": {
+    "unit": "ms",
+    "run_command": "npm run --silent balance",
+    "protocol": "Each pair in scores gives a fixed reaction offset and delivered percentage. Samples and sensitivity use separate seeds. Press and release vary independently in a uniform interval centered at mean with the stated spread on either side. Each cell has 250 simulations. No human completion rates are estimated.",
+    "orders": [
+      {
+        "id": "cafe",
+        "goal": 90,
+        "none": 75,
+        "scores": [
+          [
+            0,
+            100
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            180,
+            100
+          ],
+          [
+            250,
+            100
+          ],
+          [
+            350,
+            99
+          ],
+          [
+            450,
+            95
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 99,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 96,
+            "max": 100
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 99,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 98,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 98,
+            "max": 99
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 97,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 95,
+            "max": 100
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 95,
+            "min": 94,
+            "max": 96
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 93,
+            "max": 98
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 92,
+            "max": 99
+          }
+        ]
+      },
+      {
+        "id": "matinee",
+        "goal": 84,
+        "none": 57,
+        "scores": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            99
+          ],
+          [
+            180,
+            100
+          ],
+          [
+            250,
+            98
+          ],
+          [
+            350,
+            92
+          ],
+          [
+            450,
+            86
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 93,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 97,
+            "min": 95,
+            "max": 99
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 92,
+            "min": 88,
+            "max": 95
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 98,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 92,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 98,
+            "min": 88,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 98,
+            "min": 96,
+            "max": 99
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 97,
+            "min": 94,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 97,
+            "min": 89,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 92,
+            "min": 90,
+            "max": 94
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 92,
+            "min": 88,
+            "max": 95
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 92,
+            "min": 86,
+            "max": 97
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 86,
+            "min": 84,
+            "max": 87
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 247,
+            "tries": 250,
+            "median": 86,
+            "min": 83,
+            "max": 89
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 234,
+            "tries": 250,
+            "median": 86,
+            "min": 83,
+            "max": 91
+          }
+        ]
+      },
+      {
+        "id": "rain",
+        "goal": 77,
+        "none": 45,
+        "scores": [
+          [
+            0,
+            79
+          ],
+          [
+            100,
+            89
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            250,
+            85
+          ],
+          [
+            350,
+            79
+          ],
+          [
+            450,
+            77
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 89,
+            "min": 84,
+            "max": 92
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 85,
+            "min": 80,
+            "max": 88
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 79,
+            "min": 77,
+            "max": 82
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 90,
+            "min": 87,
+            "max": 92
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 89,
+            "min": 84,
+            "max": 92
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 87,
+            "min": 80,
+            "max": 93
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 85,
+            "min": 83,
+            "max": 87
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 85,
+            "min": 81,
+            "max": 88
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 84,
+            "min": 79,
+            "max": 89
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 79,
+            "min": 78,
+            "max": 80
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 79,
+            "min": 77,
+            "max": 82
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 249,
+            "tries": 250,
+            "median": 79,
+            "min": 76,
+            "max": 83
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 77,
+            "min": 77,
+            "max": 78
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 238,
+            "tries": 250,
+            "median": 78,
+            "min": 76,
+            "max": 79
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 227,
+            "tries": 250,
+            "median": 78,
+            "min": 76,
+            "max": 81
+          }
+        ]
+      },
+      {
+        "id": "train",
+        "goal": 73,
+        "none": 45,
+        "scores": [
+          [
+            0,
+            73
+          ],
+          [
+            100,
+            80
+          ],
+          [
+            180,
+            80
+          ],
+          [
+            250,
+            76
+          ],
+          [
+            350,
+            74
+          ],
+          [
+            450,
+            73
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 80,
+            "min": 73,
+            "max": 83
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 74,
+            "max": 79
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 74,
+            "min": 73,
+            "max": 74
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 80,
+            "min": 77,
+            "max": 83
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 80,
+            "min": 74,
+            "max": 83
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 242,
+            "tries": 250,
+            "median": 79,
+            "min": 70,
+            "max": 84
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 75,
+            "max": 78
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 77,
+            "min": 74,
+            "max": 79
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 77,
+            "min": 73,
+            "max": 81
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 74,
+            "min": 73,
+            "max": 74
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 74,
+            "min": 73,
+            "max": 75
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 247,
+            "tries": 250,
+            "median": 74,
+            "min": 71,
+            "max": 76
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 73,
+            "min": 73,
+            "max": 74
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 229,
+            "tries": 250,
+            "median": 73,
+            "min": 72,
+            "max": 74
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 182,
+            "tries": 250,
+            "median": 73,
+            "min": 70,
+            "max": 75
+          }
+        ]
+      },
+      {
+        "id": "dawn",
+        "goal": 68,
+        "none": 41,
+        "scores": [
+          [
+            0,
+            69
+          ],
+          [
+            100,
+            78
+          ],
+          [
+            180,
+            76
+          ],
+          [
+            250,
+            72
+          ],
+          [
+            350,
+            68
+          ],
+          [
+            450,
+            69
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 72,
+            "max": 80
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 69,
+            "max": 75
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 230,
+            "tries": 250,
+            "median": 68,
+            "min": 67,
+            "max": 70
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 74,
+            "max": 78
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 72,
+            "max": 79
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 75,
+            "min": 69,
+            "max": 80
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 70,
+            "max": 74
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 69,
+            "max": 76
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 68,
+            "max": 77
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 228,
+            "tries": 250,
+            "median": 68,
+            "min": 67,
+            "max": 68
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 223,
+            "tries": 250,
+            "median": 68,
+            "min": 66,
+            "max": 70
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 209,
+            "tries": 250,
+            "median": 69,
+            "min": 66,
+            "max": 71
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 69,
+            "min": 68,
+            "max": 71
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 224,
+            "tries": 250,
+            "median": 69,
+            "min": 66,
+            "max": 73
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 203,
+            "tries": 250,
+            "median": 69,
+            "min": 64,
+            "max": 75
+          }
+        ]
+      }
+    ],
+    "before_last_adjustment": [
+      {
+        "id": "cafe",
+        "goal": 90,
+        "none": 75,
+        "scores": [
+          [
+            0,
+            100
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            180,
+            100
+          ],
+          [
+            250,
+            100
+          ],
+          [
+            350,
+            99
+          ],
+          [
+            450,
+            95
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 99,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 96,
+            "max": 100
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 100,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 99,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 100,
+            "min": 98,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 98,
+            "max": 99
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 97,
+            "max": 100
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 95,
+            "max": 100
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 95,
+            "min": 94,
+            "max": 96
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 93,
+            "max": 98
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 92,
+            "max": 99
+          }
+        ]
+      },
+      {
+        "id": "matinee",
+        "goal": 88,
+        "none": 57,
+        "scores": [
+          [
+            0,
+            93
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            180,
+            99
+          ],
+          [
+            250,
+            96
+          ],
+          [
+            350,
+            90
+          ],
+          [
+            450,
+            84
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 95,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 92,
+            "max": 99
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 235,
+            "tries": 250,
+            "median": 90,
+            "min": 86,
+            "max": 93
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 98,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 99,
+            "min": 93,
+            "max": 100
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 98,
+            "min": 88,
+            "max": 100
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 94,
+            "max": 98
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 96,
+            "min": 92,
+            "max": 99
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 95,
+            "min": 89,
+            "max": 99
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 90,
+            "min": 88,
+            "max": 91
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 229,
+            "tries": 250,
+            "median": 90,
+            "min": 86,
+            "max": 93
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 208,
+            "tries": 250,
+            "median": 90,
+            "min": 84,
+            "max": 95
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 0,
+            "tries": 250,
+            "median": 84,
+            "min": 83,
+            "max": 85
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 0,
+            "tries": 250,
+            "median": 84,
+            "min": 83,
+            "max": 87
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 14,
+            "tries": 250,
+            "median": 85,
+            "min": 83,
+            "max": 89
+          }
+        ]
+      },
+      {
+        "id": "rain",
+        "goal": 79,
+        "none": 45,
+        "scores": [
+          [
+            0,
+            79
+          ],
+          [
+            100,
+            89
+          ],
+          [
+            180,
+            90
+          ],
+          [
+            250,
+            85
+          ],
+          [
+            350,
+            79
+          ],
+          [
+            450,
+            77
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 89,
+            "min": 84,
+            "max": 92
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 85,
+            "min": 80,
+            "max": 88
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 174,
+            "tries": 250,
+            "median": 79,
+            "min": 77,
+            "max": 82
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 90,
+            "min": 87,
+            "max": 92
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 89,
+            "min": 84,
+            "max": 92
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 87,
+            "min": 80,
+            "max": 93
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 85,
+            "min": 83,
+            "max": 87
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 85,
+            "min": 81,
+            "max": 88
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 84,
+            "min": 79,
+            "max": 89
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 170,
+            "tries": 250,
+            "median": 79,
+            "min": 78,
+            "max": 80
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 177,
+            "tries": 250,
+            "median": 79,
+            "min": 77,
+            "max": 82
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 178,
+            "tries": 250,
+            "median": 79,
+            "min": 76,
+            "max": 83
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 0,
+            "tries": 250,
+            "median": 77,
+            "min": 77,
+            "max": 78
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 28,
+            "tries": 250,
+            "median": 78,
+            "min": 76,
+            "max": 79
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 69,
+            "tries": 250,
+            "median": 78,
+            "min": 76,
+            "max": 81
+          }
+        ]
+      },
+      {
+        "id": "train",
+        "goal": 73,
+        "none": 45,
+        "scores": [
+          [
+            0,
+            73
+          ],
+          [
+            100,
+            80
+          ],
+          [
+            180,
+            80
+          ],
+          [
+            250,
+            76
+          ],
+          [
+            350,
+            74
+          ],
+          [
+            450,
+            73
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 80,
+            "min": 73,
+            "max": 83
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 74,
+            "max": 79
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 74,
+            "min": 73,
+            "max": 74
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 80,
+            "min": 77,
+            "max": 83
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 80,
+            "min": 74,
+            "max": 83
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 242,
+            "tries": 250,
+            "median": 79,
+            "min": 70,
+            "max": 84
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 75,
+            "max": 78
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 77,
+            "min": 74,
+            "max": 79
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 77,
+            "min": 73,
+            "max": 81
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 74,
+            "min": 73,
+            "max": 74
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 74,
+            "min": 73,
+            "max": 75
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 247,
+            "tries": 250,
+            "median": 74,
+            "min": 71,
+            "max": 76
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 73,
+            "min": 73,
+            "max": 74
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 229,
+            "tries": 250,
+            "median": 73,
+            "min": 72,
+            "max": 74
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 182,
+            "tries": 250,
+            "median": 73,
+            "min": 70,
+            "max": 75
+          }
+        ]
+      },
+      {
+        "id": "dawn",
+        "goal": 68,
+        "none": 41,
+        "scores": [
+          [
+            0,
+            69
+          ],
+          [
+            100,
+            78
+          ],
+          [
+            180,
+            76
+          ],
+          [
+            250,
+            72
+          ],
+          [
+            350,
+            68
+          ],
+          [
+            450,
+            69
+          ]
+        ],
+        "samples": [
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 72,
+            "max": 80
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 69,
+            "max": 75
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 230,
+            "tries": 250,
+            "median": 68,
+            "min": 67,
+            "max": 70
+          }
+        ],
+        "sensitivity": [
+          {
+            "mean": 180,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 74,
+            "max": 78
+          },
+          {
+            "mean": 180,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 76,
+            "min": 72,
+            "max": 79
+          },
+          {
+            "mean": 180,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 75,
+            "min": 69,
+            "max": 80
+          },
+          {
+            "mean": 250,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 70,
+            "max": 74
+          },
+          {
+            "mean": 250,
+            "spread": 70,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 69,
+            "max": 76
+          },
+          {
+            "mean": 250,
+            "spread": 105,
+            "pass": 250,
+            "tries": 250,
+            "median": 72,
+            "min": 68,
+            "max": 77
+          },
+          {
+            "mean": 350,
+            "spread": 35,
+            "pass": 228,
+            "tries": 250,
+            "median": 68,
+            "min": 67,
+            "max": 68
+          },
+          {
+            "mean": 350,
+            "spread": 70,
+            "pass": 223,
+            "tries": 250,
+            "median": 68,
+            "min": 66,
+            "max": 70
+          },
+          {
+            "mean": 350,
+            "spread": 105,
+            "pass": 209,
+            "tries": 250,
+            "median": 69,
+            "min": 66,
+            "max": 71
+          },
+          {
+            "mean": 450,
+            "spread": 35,
+            "pass": 250,
+            "tries": 250,
+            "median": 69,
+            "min": 68,
+            "max": 71
+          },
+          {
+            "mean": 450,
+            "spread": 70,
+            "pass": 224,
+            "tries": 250,
+            "median": 69,
+            "min": 66,
+            "max": 73
+          },
+          {
+            "mean": 450,
+            "spread": 105,
+            "pass": 203,
+            "tries": 250,
+            "median": 69,
+            "min": 64,
+            "max": 75
+          }
+        ]
+      }
+    ]
+  },
+  "simulated_reviews": {
+    "implementation": "Microsoft TinyTroupe",
+    "commit": "a6244b358a1fe1c71bf751f7ba0f8dfa368ec5a4",
+    "rubric": {
+      "first_minute": "Is the promise obvious within seconds? Can I play without reading a manual?",
+      "art": "Original illustration, personality, setting, typography and visual hierarchy",
+      "motion": "Apparent weight, readable bumps and spill, motion comfort and inviting end reaction",
+      "timing": "Can players foresee a hazard, time the lid and learn why it worked or failed?",
+      "replay": "Reason to play again, variety, challenge balance and a satisfying result to share",
+      "input": "Keyboard, touch, single-handed use, accidental actions and predictable pause / recovery",
+      "readability": "Information contrast, text sizes, feedback, usable accessibility options",
+      "layout": "Desktop, narrow phone, landscape, zoom, content and controls fitting the viewport",
+      "data": "Honest links between real or invented timing data and play, privacy, reproducibility",
+      "reliability": "Evidence of speed, correctness, error recovery, offline and cross-engine tests"
+    },
+    "method": "Three separate TinyPerson roles reviewed screenshots and reported behavior for each revision. They did not control the game. Each reviewer assigned 0 to 10 to each dimension. The final observations are the reviewers’ own judgments and may be speculative.",
+    "rounds": [
+      {
+        "round": "Original prototype",
+        "game_sha256": "85d8a7de391aec3940c03f3472d8e4d7fef88d895e8ad8740d95ad65e01c6840",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 75,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 8,
+              "timing": 8,
+              "replay": 7,
+              "input": 6,
+              "readability": 7,
+              "layout": 5,
+              "data": 8,
+              "reliability": 7
+            },
+            "roast": "Turn your phone sideways and this ten-second arcade game becomes a scrolling exercise before you can even reach Serve soup.",
+            "blockers": [
+              "At 740×360 landscape, the controls extend to y=647, leaving the playable scene and essential controls unable to fit together in the viewport."
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 74,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 8,
+              "replay": 7,
+              "input": 6,
+              "readability": 7,
+              "layout": 5,
+              "data": 8,
+              "reliability": 7
+            },
+            "roast": "In landscape, the diner gives the skyline top billing and leaves its skating star and the entire control strip below the fold.",
+            "blockers": [
+              "At 740×360, the controls extend to y=647, preventing a simultaneous view of the full playfield and controls.",
+              "Tapping a route during play silently discards the active delivery and returns to setup."
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 75,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 8,
+              "timing": 8,
+              "replay": 7,
+              "input": 6,
+              "readability": 8,
+              "layout": 5,
+              "data": 7,
+              "reliability": 7
+            },
+            "roast": "In landscape, the diner serves up its entire masthead before it bothers to put the skater or the controls on screen.",
+            "blockers": [
+              "At 740×360 the controls end at y=647, leaving the core playfield and controls outside the initial viewport.",
+              "Tapping a route during play silently discards the active delivery and returns to setup."
+            ]
+          }
+        ],
+        "mean": 74.67
+      },
+      {
+        "round": "Playable shift",
+        "game_sha256": "89f66e38ed9fc271b9b32d214c50a0d1aec06b125d0aeaea4586d05d67982168",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 8
+            },
+            "roast": "The portrait timing strip looks like a tiny barcode I’m supposed to read while skating with hot soup.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 88,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 8
+            },
+            "roast": "At the biggest uncovered bump, the percentage meter does more acting than the soup.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 8
+            },
+            "roast": "A timing game that occasionally takes 367 ms to draw its next frame risks becoming the very jitter problem it’s illustrating.",
+            "blockers": []
+          }
+        ],
+        "mean": 89.0
+      },
+      {
+        "round": "Revised controls",
+        "game_sha256": "47a88a8bbe9e4dc626351fffb2a4c9994b679d5092f92b2eacfe8a9babb7cf56",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "Sunrise Club serves up an adorable little accessibility cliff: not one of 250 simulated runs with slower, variable reactions cleared it.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 88,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "The soup gets a spectacular airborne tantrum, but the customer barely changes pose between a disappointing delivery and a perfect one, leaving the speech bubble to do the acting.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 88,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 8,
+              "reliability": 9
+            },
+            "roast": "Sunrise Club lets the perfectly predictable 250 ms robot through, then shuts out all 250 simulated runs with slower, variable reactions.",
+            "blockers": []
+          }
+        ],
+        "mean": 88.67
+      },
+      {
+        "round": "Receipt and reactions",
+        "game_sha256": "36abf582de207a66ebe626f27bc425d27e292832d939da0ad4b337a1c5b249c5",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "Movie night turns a cute soup delivery into a reaction-time eviction notice: at simulated 450 ms lag with jitter, not one of 250 attempts passed, while the final order passed 224.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 88,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 9,
+              "replay": 8,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "Miso spills soup with a terrific silhouette, but the customers celebrate 76% and 100% with practically the same raised-paw routine, squandering the punchline.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "Movie night is a nastier reflex test than the finale: at 450 ms simulated reaction delay with jitter, order two passed 0/250 attempts while order five passed 224/250.",
+            "blockers": []
+          }
+        ],
+        "mean": 89.0
+      },
+      {
+        "round": "Balanced shift",
+        "game_sha256": "0d4549c2d44bf027bdafad478e61fa85043292142dad776270542d587085183d",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 91,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 10,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The phone receipt explains exactly why I spilled my soup, provided I can squint hard enough to read the autopsy.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 10,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The soup gets a magnificent airborne tantrum, but the customer gets practically the same victory pose for 76% as for a spotless delivery.",
+            "blockers": []
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The diner can tell me exactly when I spilled 9.9% of my soup, but its phone receipt makes me squint to find out why.",
+            "blockers": []
+          }
+        ],
+        "mean": 90.0
+      },
+      {
+        "round": "Phone coaching",
+        "game_sha256": "91ae7932d2f4759d09911e3105c17d769cd499e47f3f72a850ff7d0caa30f1d1",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 91,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 10,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The phone receipt crams a genuinely useful timing lesson into text that looks like the fine print on an actual receipt.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "At 375×760, the main action and result are clear, but the small route labels, secondary instructions and receipt breakdown demand considerably more visual effort. The receipt's final explanatory line sits against the bottom edge. Reduced motion, toggle input and slower practice are welcome, but don't address text size.",
+                "next_change": "Increase mobile secondary text size and receipt padding, allow the detailed receipt to scroll comfortably, and keep the early/late correction prominent above the fold."
+              }
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The soup gets a glorious airborne silhouette, but the warning that could save it is competing with enough little numbers to run a stock exchange.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "In the uncovered crest frame, the airborne soup and Miso’s startled face read beautifully, but the actionable Cover! cue sits down on the timeline while the prominent yellow badge beside the action says 424 ms. The delay graph, floor readings and countdown add competing numerical signals. On the portrait capture the crest label is particularly small. For a first silent watch, the consequence reads more forcefully than the instruction.",
+                "next_change": "Put a short, unmistakable lid pictogram and Cover! cue near the bowl during the approach, switching to a check when covered. Keep the striped road and timeline, but subordinate the millisecond badge and incidental floor readings during that beat. Preserve the lovely spill silhouette and customer reactions."
+              }
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The phone receipt makes a genuinely useful timing analysis look like the fine print on a parking ticket.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "At 375×760, the receipt squeezes two timing tracks, three columns of per-bump statistics, corrective labels and several lines of metadata into a nearly full-height modal. The recorded 0.23 s hold is a tiny sliver, and neither track has time ticks. The stage's millisecond labels are also considerably smaller than its main HUD. Automated accessibility checks do not establish comfortable reading on a physical phone.",
+                "next_change": "Add shared time ticks and highlighted crest markers to the receipt tracks, enlarge the mobile timing labels, and move secondary statistics into an expandable section. Preserve the common ten-second scale so the comparison stays honest."
+              }
+            ]
+          }
+        ],
+        "mean": 90.33
+      },
+      {
+        "round": "Release",
+        "game_sha256": "602606b323f8ff2d1ea7b5b20525d58cf3af8eaad000592490c5fa4247a91bd8",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The phone HUD gives a beginner a lovely big cat and a tiny milliseconds lesson when what they need is a clear warning about when to put their thumb down.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "In the 375×760 capture, the approach badge says ‘Next 237 ms’ rather than indicating time until the hold. The road labels are tiny, and the explicit ‘Cover!’ cue arrives only when the stripe starts. The duplicate striped timeline helps, but a beginner has to interpret two different time scales.",
+                "next_change": "Put a prominent ‘Get ready’ cue and a shrinking approach marker on the badge before the stripe begins. Keep the spike measurement secondary and retain the existing Cover, Covered and Release prompts."
+              }
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "Miso sells the spill beautifully, but the advance warning is a little millisecond invoice when it should be a visual windup.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "motion",
+                "evidence": "The airborne soup, startled face and tilted tray make the accident immediately legible. The covered pose and cheering customer also read beautifully. In the approach frame, however, Miso stands upright with a level bowl; the striped hill and numerical badge carry the anticipation. The stills cannot establish how the movement feels between poses.",
+                "next_change": "Give Miso a distinct pre-crest crouch with a forward glance and a small rising wave in the bowl. Keep the actual cover window unchanged and check that the preparation reads on a silent phone recording."
+              },
+              {
+                "component": "readability",
+                "evidence": "In portrait, the forthcoming 237 ms appears both on the hill and in the approach badge, while the instruction explaining what to do sits below the controls. The number describes network delay, not time until the player should press. The actual Cover! cue arrives when the stripe starts.",
+                "next_change": "Use a lid pictogram and a short 'Get ready' cue in the approach badge, retaining the millisecond value on the hill. Reserve the bright amber command for the actual hold window."
+              }
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The phone receipt can diagnose a mistimed lid to a hundredth of a second, but makes you squint to read the diagnosis.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The 375×760 receipt fits, but its time labels, spill percentages and early/late annotations are noticeably small. The portrait gameplay frame also compresses the individual terrain readings. The prominent action badge and soup gauge remain clear.",
+                "next_change": "Increase the phone receipt's diagnostic text and time-label sizes, using stacked bump summaries if necessary. Keep the two timing tracks aligned and prioritize the upcoming delay over incidental terrain labels."
+              }
+            ]
+          }
+        ],
+        "mean": 89.67
+      }
+    ]
+  }
+}

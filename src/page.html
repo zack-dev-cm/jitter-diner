@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Jitter Diner · Can your Wi-Fi deliver soup?</title>
+    <meta
+      name="description"
+      content="Skate over internet delays. Catch the bumps with a lid, save Miso’s soup and challenge a friend. A tiny offline arcade game."
+    />
+    <meta name="theme-color" content="#fff1d6" />
+    <link rel="icon" href="data:image/svg+xml,@ICON@" />
+    <style>
+      @CSS@
+    </style>
+  </head>
+  <body>
+    <div class="shop">
+      <header class="mast">
+        <div class="brand">
+          @LOGO@
+          <h1>Jitter Diner</h1>
+        </div>
+        <div class="tools">
+          <button class="utility" id="sound" aria-pressed="false" aria-label="Sound off" title="Sound">
+            <span data-icon="sound"></span><span class="tooltext">Sound off</span>
+          </button>
+          <button
+            class="utility"
+            id="help"
+            aria-label="How to play, controls and settings"
+            title="How to play and settings"
+          >
+            <span data-icon="help"></span><span class="tooltext">How to play</span
+            ><span class="controlLabel">Controls</span>
+          </button>
+        </div>
+      </header>
+      <main>
+        <section class="counter" aria-label="Skating game">
+          <div class="orderbar">
+            <div class="ordertext">
+              <span class="mono" id="number"></span>
+              <h2 id="name"></h2>
+            </div>
+            <span class="goal" id="target"></span>
+            <button id="menu" class="utility"><span data-icon="book"></span><span>Orders</span></button>
+          </div>
+          <div class="theatre" id="theatre">
+            <div class="screen" id="screen">
+              <canvas
+                id="scene"
+                width="1200"
+                height="630"
+                aria-label="Miso, a roller-skating cat, carries soup over bumps made from response times. Follow the lid cues below the scene."
+                >A canvas-capable browser is required.</canvas
+              >
+              <div class="gauges">
+                <div class="latency gauge">
+                  <span class="g-label">Delay</span><strong id="ms">37 ms</strong>
+                  <div aria-hidden="true" id="bars"></div>
+                </div>
+                <div class="soup gauge">
+                  <span class="g-label">Soup</span><strong id="percent">100%</strong
+                  ><span class="soupbar"><i id="level"></i></span>
+                </div>
+              </div>
+              <div id="approach" hidden>
+                <span data-icon="lid"></span><span data-icon="check"></span>
+                <strong id="incomingPeak"></strong>
+              </div>
+              <div id="flash" hidden></div>
+              <div id="holdscreen" hidden>
+                <div>
+                  <h3>Order on hold</h3>
+                  <p id="pausedText"></p>
+                  <div class="buttons">
+                    <button id="resume" class="primary">Resume</button
+                    ><button id="cancelOrder" class="plain">End run</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline" id="timeline">
+              <div id="signal"><span data-icon="lid"></span><strong id="cue"></strong></div>
+              <div id="roadmap" aria-hidden="true">
+                <span id="progress"></span>
+                <div id="zones"></div>
+                <i id="needle"></i>
+              </div>
+              <div id="seconds" aria-label="Time left"></div>
+            </div>
+          </div>
+          <div class="console">
+            <div class="playrow" id="playing">
+              <button class="primary big" id="run" aria-describedby="instruction">
+                <span data-icon="play"></span><span id="startText">Serve soup</span>
+              </button>
+              <button
+                class="big guard"
+                id="lid"
+                aria-pressed="false"
+                aria-keyshortcuts="Space Z"
+                disabled
+              >
+                <span data-icon="lid"></span><span id="coverText">Hold lid</span
+                ><span id="fuel">2.25s</span><i id="budget"></i>
+              </button>
+            </div>
+            <div class="finish" id="finish" hidden>
+              <div class="summary">
+                <h3 id="verdict"></h3>
+                <span id="delta"></span>
+              </div>
+              <div class="buttons resultButtons">
+                <button id="again" class="primary"><span data-icon="repeat"></span>Retry</button>
+                <button id="next" class="mint">Next order <span aria-hidden="true">→</span></button>
+                <button id="report" class="plain"><span data-icon="receipt"></span>Receipt</button>
+                <button id="send" class="plain"><span data-icon="share"></span>Challenge</button>
+              </div>
+            </div>
+            <p id="instruction"></p>
+            <div class="under" id="under">
+              <span id="record"></span><button id="watch" class="link" hidden>Watch replay</button>
+            </div>
+          </div>
+        </section>
+        <aside id="side" aria-label="Order ticket">
+          <div id="ticket" class="ticket">
+            <div class="ticketTitle">
+              <h2>Night shift</h2>
+              <span id="count">0 / 5</span>
+            </div>
+            <p class="stub" id="shiftTip">Hit each goal to stamp the ticket.</p>
+            <div id="orders"></div>
+            <button class="daily" id="daily">
+              <span data-icon="sun"></span><span><b>Daily special</b><small id="date"></small></span
+              ><span id="dailyBest"></span>
+            </button>
+            <div class="stubs">
+              <button class="link" id="openCustom"><span data-icon="meter"></span>Your own Wi-Fi</button>
+              <button class="link" id="openFriend">
+                <span data-icon="share"></span>Enter a challenge
+              </button>
+            </div>
+          </div>
+        </aside>
+      </main>
+      <footer>
+        <div class="quick">
+          <button class="link" id="quickCustom"><span data-icon="meter"></span>Use my timings</button
+          ><button class="link" id="quickFriend">Enter code</button>
+        </div>
+        <p>Response times make the hills. <strong id="sourceLabel">Simulated route.</strong></p>
+        <p class="maker">Open all night <span aria-hidden="true">✦</span> v@VERSION@</p>
+      </footer>
+    </div>
+    <div id="live" class="sr" role="status" aria-live="polite"></div>
+    <noscript
+      >Jitter Diner needs JavaScript to simulate the tray and draw the game. All game assets are included
+      in this file.</noscript
+    >
+    <dialog id="dialog" aria-labelledby="dialogtitle">
+      <div class="dialoghead">
+        <h2 id="dialogtitle"></h2>
+        <button class="utility" aria-label="Close" id="close"><span data-icon="close"></span></button>
+      </div>
+      <div class="pane" id="menuPane" hidden></div>
+      <div class="pane" id="helpPane" hidden>
+        <p>
+          <b>Get Miso’s soup to the table.</b> You skate automatically for ten seconds. Higher delays
+          lift the floor. A smooth, slow connection can beat a spiky, fast one.
+        </p>
+        <ol>
+          <li>
+            Press <b>Serve soup</b>. Watch for striped amber sections on the strip below the floor.
+          </li>
+          <li>
+            When the sign says <b>Cover!</b>, hold the lid button, the scene, <kbd>Space</kbd> or
+            <kbd>Z</kbd>. Release when the marker leaves the stripes. You have 2.25 seconds of cover per
+            run.
+          </li>
+          <li>
+            Reach the percentage on the order to earn a stamp. Compare the receipt with a run without a
+            lid or send a replay challenge.
+          </li>
+        </ol>
+        <div class="checks">
+          <label
+            ><input id="toggle" type="checkbox" /><span
+              ><b>Tap to cover</b><small>Tap once to close the lid and again to open it.</small></span
+            ></label
+          >
+          <label
+            ><input id="reduced" type="checkbox" /><span
+              ><b>Reduce motion</b
+              ><small
+                >Still backdrop, fewer effects and no idle motion. The track still scrolls.</small
+              ></span
+            ></label
+          >
+          <label
+            ><input id="slow" type="checkbox" /><span
+              ><b>Practice speed</b
+              ><small
+                >More time to react. The floor and lid clock slow down together. Practice runs leave
+                shift records unchanged.</small
+              ></span
+            ></label
+          >
+        </div>
+        <p class="small">
+          <kbd>P</kbd> pauses or resumes. <kbd>Esc</kbd> pauses or closes a menu. Move away from the
+          window and the game pauses. Enter activates focused buttons.
+        </p>
+        <details>
+          <summary>How the floor works</summary>
+          <p>
+            Each reading above the median lifts the floor a little more, up to a limit. The tray tilts
+            with changes of slope. The lid seals the bowl and damps the tilt. Amber marks suggest a good
+            time to cover. Some tough orders will spill a little even with great timing.
+          </p>
+          <p>
+            Local records save your shift and daily percentages on this browser. Your custom readings and
+            inputs stay in this tab unless you copy a challenge. Playing offline never sends a request.
+          </p>
+          <button class="plain" id="quiet">Try the flat practice line</button>
+        </details>
+      </div>
+      <div class="pane" id="customPane" hidden>
+        <p>
+          <b>Make the diner floor.</b> Paste 8–24 response times in milliseconds, separated by spaces or
+          commas. Only the numbers matter. Leave out addresses and units.
+        </p>
+        <div id="hosted" hidden>
+          <button class="mint" id="sample">Sample this host</button>
+          <p class="small">
+            On request, make 16 tiny requests to this game’s host. Timings include the browser and
+            server. They measure this route only. Wi-Fi quality can’t be isolated from these readings. No
+            uploads.
+          </p>
+        </div>
+        <p id="offline" class="small">
+          Offline game. Paste readings or try the steady 310 ms example. Live sampling needs a hosted
+          copy with tick.txt.
+        </p>
+        <label for="trace">Response times · ms</label>
+        <textarea rows="3" id="trace" maxlength="450" spellcheck="false">
+310 310 310 310 310 310 310 310 310 310 310 310 310 310 310 310</textarea>
+        <div class="buttons">
+          <button class="primary" id="load">Use timings</button
+          ><button class="plain" id="spike">Add a spike</button
+          ><button class="link" id="useCurrent">Use current route</button>
+        </div>
+        <p id="traceStatus" class="feedback" role="status"></p>
+      </div>
+      <div class="pane" id="friendPane" hidden>
+        <p>Got a code from another player? Replay their exact order, then try to beat it.</p>
+        <label for="incoming">Challenge code or link</label
+        ><textarea
+          id="incoming"
+          rows="4"
+          maxlength="4096"
+          spellcheck="false"
+          placeholder="JD1-…"
+        ></textarea>
+        <button class="primary" id="accept">Load challenge</button>
+        <p class="feedback" role="alert" id="friendStatus"></p>
+      </div>
+      <div class="pane" id="sharePane" hidden>
+        <p id="shareText"></p>
+        <div class="buttons">
+          <button id="copy" class="primary">Copy code</button
+          ><button class="plain" id="save2">Save receipt</button>
+        </div>
+        <p id="copyStatus" role="status" class="feedback"></p>
+        <details id="reveal">
+          <summary id="sendLabel">Show replay code</summary>
+          <textarea
+            id="outgoing"
+            aria-labelledby="sendLabel"
+            rows="4"
+            readonly
+            spellcheck="false"
+          ></textarea>
+        </details>
+        <p class="small">
+          A replay includes the exact timings and lid movements. The other browser calculates the score.
+          The code leaves out your name and network address.
+        </p>
+      </div>
+      <div class="pane" id="reportPane" hidden>
+        <div id="totals">
+          <div id="reportLead">
+            <b id="reportScore"></b>
+            <strong id="advice"></strong>
+          </div>
+          <div id="timingReview">
+            <div class="traceRow">
+              <span>Suggested</span>
+              <div class="traceLine" id="suggested"></div>
+            </div>
+            <div class="traceRow">
+              <span>Your lid</span>
+              <div class="traceLine" id="actual"></div>
+            </div>
+            <div class="timeScale" aria-hidden="true">
+              <span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span>
+            </div>
+          </div>
+          <div id="split"></div>
+          <div class="buttons">
+            <button class="primary" id="save">Save PNG</button
+            ><button class="plain" id="replay">Watch my run</button>
+          </div>
+          <p id="saveStatus" role="status"></p>
+          <details id="moreStats">
+            <summary id="routeInfo"></summary>
+            <div id="receiptStats"></div>
+            <p class="small" id="coaching"></p>
+          </details>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

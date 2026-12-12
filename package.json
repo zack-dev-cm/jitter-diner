@@ -1,0 +1,27 @@
+{
+  "name": "jitter-diner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny late-night skating game played on a trace of internet response times.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "check": "npm run build && npm test && npm run test:browser",
+    "test:live": "node tests/realtime.mjs",
+    "test:exchange": "node tests/exchange.mjs",
+    "test:soak": "node tests/soak.mjs",
+    "balance": "node scripts/balance.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.2"
+  }
+}

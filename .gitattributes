@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# The built game and original font notices are kept byte-for-byte.
+index.html -text -diff linguist-generated=true
+src/fonts/*.license -text -diff
+*.ttf binary
+*.png binary
+*.webp binary
