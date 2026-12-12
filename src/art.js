@@ -8,6 +8,7 @@ import {
   EDGE as start,
   TRAVEL as travel,
   DRIVE,
+  HZ,
 } from './track.js';
 
 const { sin, cos, min, max } = Math,
@@ -29,7 +30,7 @@ const guests = [
 ];
 export function customerLine(soup, won) {
   return won
-    ? soup >= 99.5
+    ? soup === 100
       ? 'Every last drop!'
       : 'Worth the wait!'
     : soup >= 68
@@ -287,7 +288,7 @@ export function createArtist(art) {
     }
     rect(0, 0, W, 394, gradient(0, 394, '#0e182c25', '#0e182c0d', '#0e182c40'));
   }
-  function terrain(cam, zones) {
+  function terrain(cam, zones, compact) {
     g.beginPath();
     g.moveTo(-4, H);
     for (let i = -4; i < W + 6; i += 3) g.lineTo(i, road(i + cam));
@@ -349,8 +350,8 @@ export function createArtist(art) {
       oval(x, y + 7, 6, 6, col, ink, 2);
       if (shot) continue;
       const major = col === gold;
-      if (!major && scaleX < 0.86) continue;
-      const fs = W < 735 ? 26 : 18;
+      if (!major && (compact || scaleX < 0.86)) continue;
+      const fs = compact || W < 735 ? 26 : 18;
       const small = route[i] > 9999 ? fs - 5 : route[i] >= 1000 ? fs - 2 : fs;
       const r = major ? (scaleX < 0.82 ? 50 : 55) : 49;
       // Both the gauge and the incoming crest already identify the active peak.
@@ -499,19 +500,20 @@ export function createArtist(art) {
       }
     });
   }
-  function waiter(X, ground, t, b, scale = 1) {
+  function waiter(X, ground, t, b, brace, scale = 1) {
     const rolling = b.t < 10 && b.t > 0,
       alarm = b.spill > 0.08 && b.t < 10.55;
     const relieved = won && !perfect && arrived ? (still ? 1 : clamp((b.t - 10.66) * 3, 0, 1)) : 0;
     const cycle = rolling ? sin(t * 9) : sin(t * 4) * 0.36;
-    const sway = clamp(0.14 * b.grade + 0.12 * b.tilt - 0.21 * b.spill, -0.39, 0.3);
+    const sway = clamp(0.14 * b.grade + 0.12 * b.tilt - 0.21 * b.spill + 0.12 * brace, -0.39, 0.3);
+    const lift = cycle * 2.8 + brace * 12;
     local(
       X,
       ground,
       0,
       () => {
         oval(1, 0, 44, 5, '#14223877');
-        local(0, -43, sway, () => {
+        local(0, -43 + brace * 11, sway, () => {
           local(-38, -23, 0.14 * cycle + 0.54 * b.spill, () => {
             const tail = 'M21 -2 Q-46 13 -46 -23 Q-46 -54 -67 -44';
             path(tail, null, ink, 23);
@@ -520,14 +522,17 @@ export function createArtist(art) {
           });
         });
         for (let d of [-1, 1]) {
-          let sx = d * (23 - 5 * cycle),
+          let sx = d * (23 - 5 * cycle + 9 * brace),
             sy = clamp(road(b.x + sx) - ground, -27, 27);
           if (b.t === 0) sy = 0;
-          line(d * 13, -58, sx, sy - 21, ink, 23);
-          line(d * 13, -58, sx, sy - 21, paper, 16);
+          // Shift the knees forward while both skates stay on the slope.
+          g.beginPath();
+          g.moveTo(d * 13, -58 + brace * 11);
+          g.quadraticCurveTo((sx + d * 13) / 2 + 13 * brace, (sy - 79) / 2 + brace * 4, sx, sy - 21);
+          fill(null, ink, 23);
+          fill(null, paper, 16);
           skate(sx, sy, Math.atan((road(b.x + sx + 14) - road(b.x + sx - 14)) / 28), b.x / 7);
         }
-        const lift = cycle * 2.8;
         local(0, -54 + lift + 9 * relieved, sway + 0.16 * relieved, () => {
           path('M-23 -57 Q-36 -41 -41 -7 Q-40 8 -1 7 Q32 8 34 0 Q33 -36 22 -58Z', mint, ink, 4);
           path('M-12 -36 L-14 3 Q18 9 34 -1 L30 -31 Z', paper, ink, 3);
@@ -550,7 +555,7 @@ export function createArtist(art) {
           );
         });
         const ay = -85 + lift + clamp(b.tilt * 12, -12, 12) - b.spill * 6;
-        const arm = 'M26 -91 Q44 -58 80 ' + (ay + 7);
+        const arm = 'M26 ' + (-91 + brace * 12) + ' Q44 ' + (-58 + brace * 8) + ' 80 ' + (ay + 7);
         path(arm, null, ink, 24);
         path(arm, null, mint, 17);
         oval(85, ay + 6, 16, 9, paper, ink, 3.2);
@@ -701,7 +706,7 @@ export function createArtist(art) {
     W = clamp((H * art.width) / art.height, 600, 1150);
     arrived = body.t >= travel + 0.66;
     won = Math.round(body.soup) >= (options.goal ?? 90);
-    perfect = Math.round(body.soup) === 100;
+    perfect = body.soup === 100;
     const X = W * (W > 740 ? 0.29 : 0.26);
     scaleX = clamp((W - X - 66) / 555, 0.69, 1);
     const cam = body.x - X;
@@ -710,9 +715,21 @@ export function createArtist(art) {
     g.lineJoin = 'round';
     g.lineCap = 'round';
     scenery(cam, clock);
-    terrain(cam, options.zones ?? []);
+    const zones = options.zones ?? [];
+    terrain(cam, zones, options.compact);
     if (track.total - cam < W + 12) customer(track.total - cam + 235, clock, body);
-    waiter(X, road(body.x), clock, body);
+    // Brace for the next crest, then extend the knees on the descent.
+    // The pose follows the simulation clock, including slow speed and pause.
+    let brace = 0;
+    if (!still && !shot && body.tick > 0 && body.tick < DRIVE) {
+      for (const z of zones) {
+        const offset = (body.tick - z.at) / HZ;
+        const phase = 1 - Math.abs(offset) / (offset < 0 ? 0.48 : 0.34);
+        if (phase > 0) brace = max(brace, phase * phase * (3 - 2 * phase));
+      }
+      brace *= 0.72 + 0.28 * body.shield;
+    }
+    waiter(X, road(body.x), clock, body, brace);
     if (!still)
       for (const a of body.trail) {
         const z = a.r * max(0.25, a.life);

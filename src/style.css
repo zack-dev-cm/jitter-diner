@@ -1810,6 +1810,27 @@ th:nth-child(2) {
   line-height: 1.2;
   margin-block: 2px;
 }
+#split .reading {
+  white-space: nowrap;
+}
+#split .worst {
+  background: #ffebbc;
+}
+#split .worst td:first-child {
+  border-left: 4px solid #a73925;
+  padding-left: 7px;
+  font-weight: bold;
+}
+#split .worst td:last-child {
+  color: #882013;
+  font-size: 19px;
+  font-weight: bold;
+  padding-right: 6px;
+}
+#split .worst small {
+  color: #742618;
+  background: transparent;
+}
 @media (max-width: 390px) {
   #split td,
   #split th {

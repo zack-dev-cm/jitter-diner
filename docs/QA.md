@@ -1,8 +1,47 @@
-# Jitter Diner 1.0.0 · Test report
+# Jitter Diner 1.0.1 · Test report
 
-The release game occupies **361,675 bytes**. Open [index.html](../index.html) offline. Its SHA-256 digest is `602606b323f8ff2d1ea7b5b20525d58cf3af8eaad000592490c5fa4247a91bd8`.
+The release game occupies **365,481 bytes**. Open [index.html](../index.html) offline. Its SHA-256 digest is `1e966ce75509c6d9f3acb7dda760ba5a52e831f4fae0b2b04db5ab67b3fa89f7`.
 
-**93 automated cases passed without retries** on the release build. This count includes 24 logic checks and 23 scenarios per browser. Additional real-time tests, repeated challenges and simulated play reviews are listed below. The [data file](evidence.json) contains the individual scores, frame measurements, timing sweeps and remaining reviewer concerns.
+**129 automated cases passed without retries** on the release build. This count includes 33 logic checks and 32 scenarios per browser. Additional real-time tests, repeated challenges and simulated play reviews are listed below. The [data file](evidence.json) contains the individual scores, frame measurements, timing sweeps and remaining reviewer concerns.
+
+## What changed in 1.0.1
+
+Six review scenarios failed in all three browsers on version 1.0.0. We ran the same test file against a clean build of 1.0.1. All 18 checks passed. These checks overlap the [expanded regression suite](../tests/review-regressions.spec.mjs) and count only once in the total above.
+
+| What went wrong in 1.0.0 | What the test verifies now |
+| --- | --- |
+| An old tab erased a perfect score and stamp. | After a second tab scores 100%, a 75% attempt from the first tab leaves the 100% best and stamp intact after reload. The last attempt is 75%. |
+| Yesterday’s run overwrote today’s result. | Finishing a 69% run selected before midnight UTC leaves the next day’s 70% in the daily slot. |
+| A pasted challenge left the previous opponent in the address bar. | The game drops the obsolete fragment. A pasted code stays in the tab. Reload opens Café rush, while an explicit challenge link still reloads its opponent. |
+| A pasted route rewarded doing nothing. | The same eight readings now require a lid press to win. The suggested holds clear the goal. |
+| Sunrise club celebrated a hill while soup was still spilling. | The 512 ms hill shows a running loss of 4%, then 5%. The receipt reports 5.0%. A clean hold earns “Saved!” after the interval ends. |
+| Slow duels looked competitive until the score appeared. | The goal badge says **Practice** before play. Turning off the slower speed restores the duel target. Practice adds no stamp or shareable result. |
+
+Reload older tabs before playing. Original *JD1-* challenges and saved records remain compatible. A score that an older version already overwrote cannot be recovered.
+
+### A route that used to punish good timing
+
+Paste **575 120 40 800 85 575 40 800** into **Use my timings**. The four new stripes use a combined 268 of the 270 available lid ticks.
+
+| Version | Goal | No cover | Cover every stripe |
+| --- | ---: | ---: | ---: |
+| 1.0.0 | 61% | 61% pass | 57% miss |
+| 1.0.1 | 66% | 61% miss | 69% pass |
+
+The receipt checks whether moving one hold by 0.1 or 0.2 seconds in either direction saves soup. The change has to improve the worst hill and the final score with the same lid budget. In this example, moving the hold at 4.5 seconds **0.1 seconds later** brings the score to **70%**. The original replay stays intact.
+
+The [custom route sweep](../scripts/custom-balance.mjs) uses 500 traces in each of five synthetic groups. For each scored route, the simulation follows the stripes at delays of 0, 12, 22 and 30 ticks. A miss means at least one of the four attempts failed.
+
+| Version | Traces | Practice | Scored | Wins without input | Routes with a miss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1.0.0 | 2,500 | 222 | 2,278 | 36 | 1 |
+| 1.0.1 | 2,500 | 225 | 2,275 | 0 | 0 |
+
+For three difficult routes the search found no useful advantage at all four delays. They now open as practice when imported. A friend’s existing challenge on one of those routes still uses their score. The sweep covers these samples and delays only. It cannot predict a player’s success rate.
+
+### How a 100% score can include a spill
+
+Whole-number scores keep old replays comparable. The receipt highlights the biggest spill and reports finer amounts. Café rush played 33 ticks late loses about 0.097% on the second hill. The score rounds to 100%, while that hill shows **0.1%** and **Before press**. At 32 ticks late the row shows **under 0.1%**. Only zero loss can earn **Saved**. The tests cover 55 offsets on each of the five orders and three receipts at nine screen sizes.
 
 ## What happened on the night shift
 
@@ -14,7 +53,7 @@ The release game occupies **361,675 bytes**. Open [index.html](../index.html) of
 | Last train | 73% | 45% | 81% | 229/250 | 229/250 |
 | Sunrise club | 68% | 41% | 76% | 224/250 | 224/250 |
 
-Timed cover used keyboard events 183 ms after the start and end of each suggested window. The last two columns compare a fixed-seed simulation before and after the last timing adjustment. Each press and release has an independent delay sampled uniformly from 380 to 520 ms, rounded to a 120 Hz tick. These scripted trials measure timing tolerance. Human completion rates remain unknown.
+Timed cover used keyboard events 183 ms after the start and end of each suggested window. The last two columns compare a simulation with a fixed seed before and after the timing adjustment made for 1.0.0. Each press and release has an independent delay sampled uniformly from 380 to 520 ms, rounded to a 120 Hz tick. These scripted trials measure timing tolerance. Human completion rates remain unknown.
 
 The main problem showed up when slower responses made the **second** order harder than the final one. To fix it, the three-hill cue starts four ticks earlier. The goals on orders two and three moved from 88% and 79% to 84% and 77%. Sharing an order preserves the timing cues.
 
@@ -35,7 +74,10 @@ Three Microsoft TinyTroupe personas reviewed each revision independently. Milo f
 | Receipt and reactions | 90 | 88 | 89 | 89.0 |
 | Balanced shift | 91 | 89 | 90 | 90.0 |
 | Phone coaching | 91 | 90 | 90 | 90.3 |
-| Release | 90 | 89 | 90 | 89.7 |
+| 1.0.0 | 90 | 89 | 90 | 89.7 |
+| 1.0.1 scoring and saves | 89 | 87 | 89 | 88.3 |
+| 1.0.1 replay advice | 91 | 90 | 89 | 90.0 |
+| 1.0.1 | 91 | 88 | 89 | 89.3 |
 
 ### Five roasts that changed the game
 
@@ -61,20 +103,21 @@ The badge beside Miso previews the delay, then changes to **Cover!** during the 
 
 ### What still needs judgment
 
-No release reviewer reported a blocker. The final mean was **89.7/100**, after **90.3** in the previous round. A difference of two points across three simulated reviewers does not establish a change in player experience.
+The final simulated panel averaged **89.3/100** and reported no blockers. The last three rounds cover the scoring fixes, advice based on replaying a hold, and the revised small-spill receipts. These are subjective judgments. Differences of a few points do not measure a change in human play.
 
-- Milo and Inez thought a newcomer could mistake **Next 237 ms** for time left to press. It describes the hill. The game keeps the number visible before the stripe so the connection to the floor is easy to see. The timeline says **Get ready** before **Cover!** appears beside Miso. A first-time player on a phone could tell us whether that distinction is clear.
-- Inez wanted to see Miso crouch before a steep climb. The still frames show the spill and landing poses. They cannot establish the feel of the motion between them.
-- Nour found the labels on the receipt and the ground small in portrait. Alignment, space around the text and automated contrast checks passed. Reading comfort on an actual handset remains untested.
+- **Milo** found the Practice badge clear. At 320 × 480 the receipt scrolls before all the rows are visible. On that screen, the first thing to read is the recommended change above the timing bars.
+- **Inez** wanted a distinct handoff animation for finishing the entire shift. An ordinary successful partial delivery and the final successful partial delivery currently share a heart and the same customer line.
+- **All three reviewers** found “Both sides” hard to interpret. It means soup spilled before the lid closed and after it opened. An instruction to simply hold longer could spend more lid time than the player has. The correction above the bars uses the same budget.
+- **Nour** pointed out that a 0.1 second adjustment occupies just a few pixels on a phone. Frame gaps also make player reaction time hard to judge from a recorded replay. A physical phone trial is still needed.
 
 ## What ran
 
 | Test | Result |
 | --- | --- |
-| Node.js 22.23.2 | 24 checks across physics, progression, traces, share codes, receipts, storage and sampling |
-| Chromium 160.0.8195.19 | 23/23 browser cases |
-| Firefox 162.0 | 23/23 browser cases |
-| WebKit 27.2 GTK | 23/23 browser cases on a virtual display |
+| Node.js 22.23.2 | 33 checks across physics, progression, traces, share codes, receipts, storage and sampling |
+| Chromium 160.0.8195.19 | 32/32 browser cases |
+| Firefox 162.0 | 32/32 browser cases |
+| WebKit 27.2 GTK | 32/32 browser cases on a virtual display |
 | Headless WebKit WPE | 15 consecutive challenge cycles in one tab, including an interrupted replay, a full replay and a new score |
 | Automated accessibility | No tagged axe violations across ten states in each of the three browsers |
 | Dependency audit | No advisories reported by npm for the locked packages at test time |
@@ -83,18 +126,22 @@ The browser suite drives the game through the DOM. Most gameplay scenarios advan
 
 | Engine | Input | Score | Average FPS | 95th percentile gap | Largest gap |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Chromium | Emulated phone touch | 100% | 60 | 17 ms | 17 ms |
-| Firefox | Keyboard | 100% | 57 | 33 ms | 34 ms |
-| WebKit | Keyboard | 100% | 62 | 18 ms | 25 ms |
+| Chromium | Emulated phone touch | 100% | 58 | 17 ms | 200 ms |
+| Firefox | Keyboard | 100% | 60 | 17 ms | 33 ms |
+| WebKit | Keyboard | 100% | 59 | 18 ms | 233 ms |
 
-These are single real-time runs on a Linux host. No HTTP requests or script errors occurred during the offline rounds. A separate offline challenge traveled from Chromium to Firefox to WebKit and back to Chromium. Every receiving browser reproduced the score and the remaining lid budget. The same inputs also produced identical codes in Chromium and WebKit. An earlier Chromium run included one 350 ms stall and still scored 100%. Earlier builds on this host saw gaps up to 517 ms. A hardware or browser change can change these timings.
+These are single real-time runs on a Linux host. No HTTP requests or script errors occurred during the offline rounds. A separate offline challenge traveled from Chromium to Firefox to WebKit and back to Chromium. Every receiving browser reproduced the score and remaining lid time. Identical controls also produced the same code in Chromium and WebKit.
+
+Six more instrumented games ran while the browser suite was active, three in Chromium and three in Firefox. All six scored 100%. The longest gaps between animation callbacks in the game tab were 420 ms and 725 ms respectively. A separate blank page also paused during some of the Firefox gaps. Other gaps affected only the game tab. The measurements include browser automation callbacks, and the cause remains unresolved.
+
+A small comparison on the preceding build used fresh Chromium sessions. The largest gaps were 21 and 253 ms for 1.0.0, 34 and 225 ms for the build with replay advice, and 18 ms for a simple canvas animation. These observations are too few to compare versions reliably. The game protects the simulation clock during a stall. A player can still see a pause.
 
 ## Bugs and regression checks
 
-- **Clipped labels on small screens.** At 320 × 480 the help control lost its icon and live messages overlapped the gauges. Expanding the receipt also left only 3 pixels below its last line. The compact layout now keeps the help icon, moves the spill alert down and scrolls to leave space after the receipt text. An extra Chromium sweep measured 780 visible elements across 60 screen sizes and four states. It found no clipping or overlaps among the gauges and active alerts. The cross-browser checks require aligned timing tracks, correct crest positions and at least 12 pixels under the expanded receipt text at 375 × 760.
+- **Clipped labels on small screens.** At 320 × 480 the help control lost its icon and live messages overlapped the gauges. Expanding the receipt also left only 3 pixels below its last line. The compact layout now keeps the help icon, moves the spill alert down and scrolls to leave space after the receipt text. Thirty further checks across ten Chromium viewports kept the practice and spill instructions in view. A separate sweep measured 780 visible elements across 60 screen sizes and four states. It found no clipping or overlaps among the gauges and active alerts. The cross-browser checks require aligned timing tracks, correct crest positions and at least 12 pixels under the expanded receipt text at 375 × 760.
 - **Missed touch release.** Firefox could let the lid run empty when a tap landed on the changing label. The button owns its pointer events. Regression tests tap at three points and check that the budget stays at 2.25 s after release.
-- **Interrupted orders.** Selecting another route could discard a live delivery. Routes now lock for the run. Losing focus pauses and clears all holds. An isolated regular Chrome session switched tabs with Space held, released it elsewhere and returned. The timer stayed at 8.8 s and the budget at 1.77 s until explicit resume.
-- **Frame stalls.** A frame gap over 145 ms freezes the simulation for that frame. Stalls totaling 900 ms across consecutive skipped frames trigger pause. Injecting 367 ms just before a cue and again during a hold produced the same challenge bytes as the uninterrupted run.
+- **Interrupted orders.** Selecting another route could discard a live delivery. Routes now lock for the run. Losing focus pauses and clears all holds. An isolated regular Chrome session switched tabs with Space held, released it elsewhere and returned. The timer stayed at 8.7 s and the budget at 1.77 s until explicit resume.
+- **Frame stalls.** A frame gap over 145 ms freezes the simulation for that frame. Stalls totaling 900 ms across consecutive skipped frames trigger pause. We injected 367 ms before a cue, 583 ms on **Cover!**, 367 ms during the first hold and 666 ms during the second. Both the prompt and held state survived their respective pauses. All three engines returned the same challenge bytes and 240 covered ticks as their uninterrupted runs.
 - **Receipt and challenge consistency.** The original charge limit overshot by a tick. The lid now lasts exactly 270 ticks. Edited traces recompute their median. Full-bowl duels use the shorter cover time, with identical times tied. The verdict, cue and retry button agree. Checksums catch copy mistakes. A player can construct their own codes, so the challenge is suitable for casual competition.
 - **Hosting and storage.** Tests cover exactly 16 explicit same-host requests, cancellation, a bad response, blocked audio, denied storage, invalid input, offline play and a 1080 × 1350 receipt download. A hosted sample reflects browser, network and server delay. The game cannot diagnose Wi-Fi quality.
 
@@ -116,6 +163,7 @@ npm run test:live
 npm run test:exchange
 npm run test:soak
 npm run --silent balance
+node scripts/custom-balance.mjs
 ```
 
 On Linux with Xvfb, the release suite used the following configuration. The WebKit setting selects the windowed implementation. Optional `JITTER_WEBKIT_BINARY` points at a local Playwright WebKit launcher if the default location is unavailable.
@@ -124,4 +172,4 @@ On Linux with Xvfb, the release suite used the following configuration. The WebK
 JITTER_WEBKIT_HEADED=1 xvfb-run -a -s "-screen 0 1660x1220x24 -nolisten tcp" npm run check
 ```
 
-On this Linux system, npm 12 skipped the esbuild postinstall step. The platform binary installed from the lockfile worked, and a clean rebuild produced the same SHA-256 digest. The simulated review records in [evidence.json](evidence.json) include the pinned TinyTroupe revision, rubric and the panel's scores for all seven builds.
+On this Linux system, npm 12 skipped the esbuild postinstall step. The platform binary installed from the lockfile worked, and a clean rebuild produced the same SHA-256 digest. The simulated review records in [evidence.json](evidence.json) include the pinned TinyTroupe revision, rubric and the panel's scores for all ten builds.

@@ -237,9 +237,7 @@ export function setupDialogs({ choose, snapshot, pause, watch, refresh }) {
     $('routeInfo').textContent = traceSource(track) + ' · Details';
     $('receiptStats').innerHTML =
       track.name +
-      ' · Goal ' +
-      plan.goal +
-      '%' +
+      (meta.practice ? ' · Practice' : ' · Goal ' + plan.goal + '%') +
       previous +
       '<br>Without lid ' +
       plan.bare +
@@ -258,23 +256,25 @@ export function setupDialogs({ choose, snapshot, pause, watch, refresh }) {
         meta.losses
           .map(
             (z) =>
-              '<tr><td>' +
+              (z === meta.worst && z.lost > 0
+                ? '<tr class="worst"><td><span class="sr">Biggest spill at </span>'
+                : '<tr><td>') +
               (z.at / HZ).toFixed(1) +
-              's · ' +
+              's · <span class="reading">' +
               z.ms +
-              ' ms</td><td>' +
+              ' ms</span></td><td>' +
               (z.closed / HZ).toFixed(2) +
               's<small>' +
               z.timing +
               '</small></td><td>' +
-              z.lost.toFixed(1) +
+              (z.lost > 0 && z.lost < 0.05 ? '&lt;0.1' : z.lost.toFixed(1)) +
               '%</td></tr>',
           )
           .join('') +
         '</tbody></table>'
       : '<p>The run stayed smooth without cover.</p>';
     $('coaching').textContent = meta.losses.length
-      ? 'Each row spans halfway to adjacent bumps. Totals use unrounded values.'
+      ? 'Both sides means soup spilled before and after your hold. The total rounds once, after all hills.'
       : '';
     open('report');
   };

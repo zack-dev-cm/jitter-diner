@@ -69,7 +69,12 @@ test('850 extreme and irregular tracks survive replays and stay within bounds', 
       assert.deepEqual(other.tape, b.tape);
       assert.equal(other.score, roundup(b));
       assert.ok(b.soup >= 0 && b.soup <= 100);
-      assert.ok(p.goal >= p.bare && p.goal <= 100);
+      assert.ok(p.goal <= 100);
+      if (!p.practice) {
+        assert.ok(p.goal > p.bare);
+        const onTime = simulate(t, (j) => p.zones.some((z) => j >= z.from && j < z.to));
+        assert.ok(roundup(onTime) >= p.goal);
+      }
       for (const z of p.zones) assert.ok(z.from >= 0 && z.to <= 1200 && z.to > z.from);
     }
 });

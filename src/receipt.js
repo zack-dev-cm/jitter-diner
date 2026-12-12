@@ -84,7 +84,7 @@ export function renderReceipt(b, plan, meta) {
       ? '+' + diff + ' points with the lid'
       : diff < 0
         ? 'Try a different lid timing'
-        : plan.practice
+        : plan.practice && plan.bare === 100
           ? 'A beautifully smooth ride'
           : 'Can you save more soup?';
   print(label2, 540, 980, 47, 'Atkinson', teal);

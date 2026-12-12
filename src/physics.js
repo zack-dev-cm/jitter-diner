@@ -124,27 +124,45 @@ export function forecast(track) {
   const zones = risky.length ? risky : peaks;
   divide(zones);
   const length = Math.min(120, Math.floor(BUDGET / zones.length));
-  // Measured at a range of response speeds. Key these leads by window count
-  // so a friend's replay and the original order always get the same cues.
-  const lead = { 3: 19, 4: 16, 5: 13 }[zones.length] ?? 12;
-  for (const z of zones) {
-    const overlap = Math.floor(0.55 * length);
-    z.from = Math.max(0, z.at - overlap - lead);
-    z.to = Math.min(DRIVE, z.from + length);
+  function place(lead, width = length) {
+    for (const z of zones) {
+      z.from = clamp(z.at - lead, 0, DRIVE - width);
+      z.to = z.from + width;
+    }
   }
+  // Key the lead by window count so a replay and its original agree.
+  const lead = { 3: 19, 4: 16, 5: 13 }[zones.length] ?? 12;
+  place(Math.floor(0.55 * length) + lead);
   const bare = roundup(base);
-  // Players can anticipate the stripe or respond to its color change. Bake both
-  // strategies into targets for unusual imported traces.
-  function customGoal() {
-    const achievable = Math.min(
-      ...[0, 22, 30].map((delay) =>
+  if (track.goal != null) return { bare, zones, practice: false, goal: track.goal };
+
+  // Require a real improvement, both on the stripe and with reaction time.
+  function achievable() {
+    return Math.min(
+      ...[0, 12, 22, 30].map((delay) =>
         roundup(simulate(track, (j) => zones.some((z) => j >= z.from + delay && j < z.to + delay))),
       ),
     );
-    return bare + Math.max(0, Math.ceil((achievable - bare) * 0.62));
   }
-  const goal = track.goal ?? customGoal();
-  return { bare, zones, practice: false, goal };
+  let score = achievable();
+  if (score <= bare) {
+    // On some traces most of the spill happens on the downhill side.
+    // Try covering through the descent before falling back to practice.
+    place(12);
+    score = achievable();
+  }
+  // A single broad hill can use two seconds without taking any cover away
+  // from a later hill. Try a centered window, then one biased downhill.
+  if (score <= bare && zones.length === 1) {
+    for (const before of [HZ + 15, 12]) {
+      place(before, 2 * HZ);
+      score = achievable();
+      if (score > bare) break;
+    }
+  }
+  const practice = score <= bare;
+  const goal = practice ? 100 : bare + Math.ceil((score - bare) * 0.62);
+  return { bare, zones, practice, goal };
 }
 export function zoneResult(b, z) {
   let closed = 0;
@@ -168,7 +186,8 @@ export function heldIntervals(tape) {
 }
 
 function diagnosis(b, z, holds) {
-  if (z.lost < 0.5) return z.closed ? 'Saved' : 'Clear';
+  // The score rounds to a whole percent. The receipt reports smaller losses.
+  if (z.lost === 0) return z.closed ? 'Saved' : 'Clear';
   const local = holds.filter((h) => h.to > z.left && h.from < z.right);
   const empty = b.spent === BUDGET && holds.at(-1)?.to <= z.to;
   if (!local.length) return empty ? 'Lid empty' : 'No cover';
@@ -178,10 +197,12 @@ function diagnosis(b, z, holds) {
   const after = segmentLoss(b, last, z.right);
   if (first > z.from && before >= Math.max(0.1, after)) return 'Late press';
   if (last < z.to && after > 0.1) return empty ? 'Lid empty' : 'Early release';
-  if (z.lost - before - after > 0.1) return 'Gap in cover';
+  if (local.length > 1 && segmentLoss(b, Math.max(first, z.left), Math.min(last, z.right)) > 0)
+    return 'Gap in cover';
   if (last <= z.at) return 'Early release';
   if (first > z.at) return 'Late press';
-  return 'On crest';
+  if (before > 0 && after > 0) return 'Both sides';
+  return before > 0 ? 'Before press' : 'After release';
 }
 export function report(b, plan) {
   const score = roundup(b),
@@ -194,6 +215,33 @@ export function report(b, plan) {
   const worst = losses.reduce((a, z) => (!a || z.lost > a.lost ? z : a), null);
   return { score, change, worst, losses, holds };
 }
+
+// A covered crest can still spill on either slope. Keep the player's other
+// holds intact and suggest a shift only if it helps both this hill and the
+// delivery. Equal scores favor the smaller correction.
+export function betterHold(b, { worst, holds, score }) {
+  if (!worst || worst.lost < 0.5 || score === 100) return null;
+  const local = holds.filter((h) => h.from < worst.right && h.to > worst.left);
+  if (local.length !== 1) return null;
+  const [hold] = local;
+  let best = null;
+  for (const shift of [-12, 12, -24, 24]) {
+    const from = hold.from + shift,
+      to = hold.to + shift;
+    if (from < worst.left || to > worst.right) continue;
+    const trial = simulate(
+      b.track,
+      (tick) =>
+        (tick >= from && tick < to) ||
+        ((tick < hold.from || tick >= hold.to) && coveredAt(b.tape, tick)),
+    );
+    if (trial.spent !== b.spent || roundup(trial) <= (best?.score ?? score)) continue;
+    if (segmentLoss(trial, worst.left, worst.right) >= worst.lost) continue;
+    best = { shift, score: roundup(trial) };
+  }
+  return best;
+}
+
 export function cueAt(tick, plan) {
   const next = plan.zones.find((z) => tick < z.to);
   if (!next) return { phase: 'clear' };

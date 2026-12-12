@@ -1,14 +1,14 @@
 {
   "scope": "Isolated Linux browser testing and simulated reviews. No physical phone or human trial.",
-  "game": "Jitter Diner 1.0.0",
-  "sha256": "602606b323f8ff2d1ea7b5b20525d58cf3af8eaad000592490c5fa4247a91bd8",
-  "file_size_bytes": 361675,
+  "game": "Jitter Diner 1.0.1",
+  "sha256": "1e966ce75509c6d9f3acb7dda760ba5a52e831f4fae0b2b04db5ab67b3fa89f7",
+  "file_size_bytes": 365481,
   "automated_tests": {
-    "node": 24,
+    "node": 33,
     "browsers": {
-      "chromium": 23,
-      "firefox": 23,
-      "webkit": 23
+      "chromium": 32,
+      "firefox": 32,
+      "webkit": 32
     },
     "retries": 0,
     "layout_checks_per_engine": 40,
@@ -20,18 +20,18 @@
         "engine": "chromium",
         "version": "160.0.8195.19",
         "input": "emulated touch",
-        "elapsed": 11888,
+        "elapsed": 13889,
         "inputs": [
           "true",
           "false",
           "true",
           "false"
         ],
-        "count": 709,
-        "fps": 60,
+        "count": 705,
+        "fps": 58,
         "p95ms": 17,
-        "worst": 17,
-        "over50ms": 0,
+        "worst": 200,
+        "over50ms": 3,
         "score": "100%",
         "msg": "Served! · 100%",
         "sound": "true",
@@ -42,18 +42,18 @@
         "engine": "webkit",
         "version": "27.2",
         "input": "keyboard",
-        "elapsed": 11916,
+        "elapsed": 12369,
         "inputs": [
           "true",
           "false",
           "true",
           "false"
         ],
-        "count": 732,
-        "fps": 62,
+        "count": 712,
+        "fps": 59,
         "p95ms": 18,
-        "worst": 25,
-        "over50ms": 0,
+        "worst": 233,
+        "over50ms": 5,
         "score": "100%",
         "msg": "Served! · 100%",
         "sound": "true",
@@ -64,17 +64,17 @@
         "engine": "firefox",
         "version": "162.0",
         "input": "keyboard",
-        "elapsed": 11898,
+        "elapsed": 11875,
         "inputs": [
           "true",
           "false",
           "true",
           "false"
         ],
-        "count": 668,
-        "fps": 57,
-        "p95ms": 33,
-        "worst": 34,
+        "count": 707,
+        "fps": 60,
+        "p95ms": 17,
+        "worst": 33,
         "over50ms": 0,
         "score": "100%",
         "msg": "Served! · 100%",
@@ -162,7 +162,7 @@
       }
     ],
     "real_tab_switch": {
-      "timer_before_and_after": "8.8s",
+      "timer_before_and_after": "8.7s",
       "cover_before_and_after": "1.77s",
       "paused": true,
       "held": false
@@ -179,24 +179,24 @@
       "overlaps_or_clipping": 0
     },
     "earlier_real_time_build": {
-      "sha256": "91ae7932d2f4759d09911e3105c17d769cd499e47f3f72a850ff7d0caa30f1d1",
+      "sha256": "bd0a42139cd067f5683652d63e3941ec41030b74036594881acbb29fbeee1732",
       "results": [
         {
           "engine": "chromium",
           "version": "160.0.8195.19",
           "input": "emulated touch",
-          "elapsed": 12305,
+          "elapsed": 14336,
           "inputs": [
             "true",
             "false",
             "true",
             "false"
           ],
-          "count": 710,
-          "fps": 58,
+          "count": 712,
+          "fps": 51,
           "p95ms": 17,
-          "worst": 350,
-          "over50ms": 1,
+          "worst": 583,
+          "over50ms": 5,
           "score": "100%",
           "msg": "Served! · 100%",
           "sound": "true",
@@ -207,17 +207,17 @@
           "engine": "webkit",
           "version": "27.2",
           "input": "keyboard",
-          "elapsed": 12024,
+          "elapsed": 11986,
           "inputs": [
             "true",
             "false",
             "true",
             "false"
           ],
-          "count": 735,
+          "count": 732,
           "fps": 62,
-          "p95ms": 17,
-          "worst": 32,
+          "p95ms": 18,
+          "worst": 33,
           "over50ms": 0,
           "score": "100%",
           "msg": "Served! · 100%",
@@ -229,23 +229,308 @@
           "engine": "firefox",
           "version": "162.0",
           "input": "keyboard",
-          "elapsed": 11889,
+          "elapsed": 12348,
           "inputs": [
             "true",
             "false",
             "true",
             "false"
           ],
-          "count": 700,
-          "fps": 59,
+          "count": 695,
+          "fps": 57,
           "p95ms": 17,
-          "worst": 33,
-          "over50ms": 0,
+          "worst": 249,
+          "over50ms": 3,
           "score": "100%",
           "msg": "Served! · 100%",
           "sound": "true",
           "net": [],
           "errors": []
+        }
+      ]
+    },
+    "original_review_cases": {
+      "scenarios": 6,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "test_file_sha256": "e7c18132ee04203ce572094b3c0c6eb8e93e9ed147e967e991a40f7f3d8afd9a",
+      "1.0.0_failed": 18,
+      "1.0.1_passed": 18,
+      "note": "Same original scenarios on clean builds. These overlap the expanded browser suite and are excluded from the total of 129."
+    },
+    "additional_instruction_checks": {
+      "engine": "chromium",
+      "viewports": [
+        "1280x800",
+        "320x480",
+        "320x568",
+        "375x667",
+        "375x760",
+        "393x852",
+        "480x320",
+        "568x320",
+        "740x360",
+        "844x390"
+      ],
+      "states": [
+        "practice challenge",
+        "replacement challenge at practice speed",
+        "Sunrise spill"
+      ],
+      "cases": 30,
+      "horizontal_overflow_or_instruction_outside_viewport": 0
+    },
+    "receipt_check": {
+      "engine": "chromium",
+      "sample_ms": [
+        575,
+        120,
+        40,
+        800,
+        85,
+        575,
+        40,
+        800
+      ],
+      "uncovered": {
+        "mode": "done",
+        "time": "0.0s",
+        "soup": "61%",
+        "flash": null,
+        "goal": "Goal 66%",
+        "name": "My route",
+        "cue": "Delivered",
+        "verdict": "Delivered · 61%"
+      },
+      "recommended_holds": {
+        "mode": "done",
+        "time": "0.0s",
+        "soup": "69%",
+        "flash": null,
+        "goal": "Goal 66%",
+        "name": "My route",
+        "cue": "Served!",
+        "verdict": "Served! · 69%"
+      },
+      "events_at_tick": [
+        [
+          127,
+          "down"
+        ],
+        [
+          194,
+          "up"
+        ],
+        [
+          522,
+          "down"
+        ],
+        [
+          589,
+          "up"
+        ],
+        [
+          786,
+          "down"
+        ],
+        [
+          853,
+          "up"
+        ],
+        [
+          1049,
+          "down"
+        ],
+        [
+          1116,
+          "up"
+        ]
+      ],
+      "sunrise_club_512_ms_hill": [
+        {
+          "mode": "playing",
+          "time": "6.8s",
+          "soup": "95%",
+          "flash": null,
+          "goal": "Goal 68%",
+          "name": "Sunrise club",
+          "cue": "Coast",
+          "verdict": null
+        },
+        {
+          "mode": "playing",
+          "time": "6.4s",
+          "soup": "91%",
+          "flash": "−4% spilled",
+          "goal": "Goal 68%",
+          "name": "Sunrise club",
+          "cue": "Get ready",
+          "verdict": null
+        },
+        {
+          "mode": "playing",
+          "time": "6.3s",
+          "soup": "90%",
+          "flash": "−5% spilled",
+          "goal": "Goal 68%",
+          "name": "Sunrise club",
+          "cue": "Get ready",
+          "verdict": null
+        }
+      ],
+      "sunrise_club_losses": [
+        "1.6s · 295 ms0.45sAfter release4.9%",
+        "2.6s · 512 ms0.45sBoth sides5.0%",
+        "4.7s · 489 ms0.45sAfter release6.8%",
+        "6.3s · 351 ms0.45sAfter release6.0%",
+        "Biggest spill at 7.9s · 411 ms0.45sBoth sides8.5%"
+      ]
+    },
+    "timing_followup": {
+      "method": "Three more rounds per browser with a blank page animating alongside. The game column measures the longest gap between animation callbacks in the game tab, including browser automation callbacks. These runs use extra instrumentation.",
+      "unit": "milliseconds",
+      "observations": {
+        "chromium": [
+          {
+            "round": 1,
+            "score": "100%",
+            "sound": false,
+            "max_game_gap": 420,
+            "max_blank_gap": 21
+          },
+          {
+            "round": 2,
+            "score": "100%",
+            "sound": true,
+            "max_game_gap": 68,
+            "max_blank_gap": 20
+          },
+          {
+            "round": 3,
+            "score": "100%",
+            "sound": true,
+            "max_game_gap": 18,
+            "max_blank_gap": 20
+          }
+        ],
+        "firefox": [
+          {
+            "round": 1,
+            "score": "100%",
+            "sound": false,
+            "max_game_gap": 725,
+            "max_blank_gap": 608
+          },
+          {
+            "round": 2,
+            "score": "100%",
+            "sound": true,
+            "max_game_gap": 453,
+            "max_blank_gap": 38
+          },
+          {
+            "round": 3,
+            "score": "100%",
+            "sound": true,
+            "max_game_gap": 344,
+            "max_blank_gap": 21
+          }
+        ]
+      }
+    },
+    "rounded_score_receipts": {
+      "engine": "chromium",
+      "route": "Café rush",
+      "delay_unit": "ticks at 120 Hz",
+      "screen_sizes": 9,
+      "checks": [
+        {
+          "d": 33,
+          "score": 100,
+          "raw": 99.90274295103964,
+          "loss": "0.1%",
+          "labels": [
+            "Saved",
+            "Before press"
+          ],
+          "hint": "Rounded to 100%. You spilled 0.1% in total."
+        },
+        {
+          "d": 32,
+          "score": 100,
+          "raw": 99.9539568897115,
+          "loss": "<0.1%",
+          "labels": [
+            "Saved",
+            "Before press"
+          ],
+          "hint": "Rounded to 100%. You spilled under 0.1% in total."
+        },
+        {
+          "d": 0,
+          "score": 100,
+          "raw": 100,
+          "loss": "0.0%",
+          "labels": [
+            "Saved",
+            "Saved"
+          ],
+          "hint": "Spotless! Try using less lid next time."
+        }
+      ]
+    },
+    "frame_gap_replay": {
+      "gaps_ms": [
+        367,
+        583,
+        367,
+        666
+      ],
+      "locations": [
+        "before first cue",
+        "on Cover!",
+        "first hold",
+        "second hold"
+      ],
+      "equal_input_tape": true,
+      "lid_ticks": 240,
+      "test": "tests/diner.spec.mjs"
+    },
+    "prior_diagnostics": {
+      "method": "Fresh Chromium launches with instrumentation. The scene control is a simple animated canvas. These runs compare 1.0.0 and the replay advice candidate. Neither speed nor causation can be inferred from this small sample.",
+      "results": [
+        {
+          "build": "1.0.1 replay advice",
+          "max_gap_ms": 34,
+          "p95_gap_ms": 17,
+          "score": "100%"
+        },
+        {
+          "build": "1.0.0",
+          "max_gap_ms": 21,
+          "p95_gap_ms": 17,
+          "score": "100%"
+        },
+        {
+          "build": "control canvas",
+          "max_gap_ms": 18,
+          "p95_gap_ms": 17,
+          "score": null
+        },
+        {
+          "build": "1.0.0",
+          "max_gap_ms": 253,
+          "p95_gap_ms": 17,
+          "score": "100%"
+        },
+        {
+          "build": "1.0.1 replay advice",
+          "max_gap_ms": 225,
+          "p95_gap_ms": 17,
+          "score": "100%"
         }
       ]
     }
@@ -2390,7 +2675,7 @@
         "mean": 90.33
       },
       {
-        "round": "Release",
+        "round": "1.0.0",
         "game_sha256": "602606b323f8ff2d1ea7b5b20525d58cf3af8eaad000592490c5fa4247a91bd8",
         "reviews": [
           {
@@ -2478,7 +2763,407 @@
           }
         ],
         "mean": 89.67
+      },
+      {
+        "round": "1.0.1 scoring and saves",
+        "game_sha256": "0aa91194ffcbad9949db58a5411e44dd79da456f6b535783a50d91303d805945",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The receipt tells me I hit every crest, charges me 31% of my soup anyway, then suggests I shift my hold without saying which way.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "timing",
+                "evidence": "The custom route's exact suggested holds deliver 69% against a 66% goal. All four holds say On crest, yet one costs 13.5%. The Sunrise receipt similarly shows five On crest holds and 69% delivered. Unlike the useful Early release and Late press diagnoses, these results leave a beginner guessing what to change.",
+                "next_change": "Distinguish correct coverage with residual spill from mistimed coverage. Recommend an earlier, later or longer hold only when it demonstrably improves the result within the available budget."
+              },
+              {
+                "component": "readability",
+                "evidence": "The 320×480 and 480×320 practice screens retain the prominent Beat 81% or Match 100% competitive goal while the unranked warning sits below the controls. The warning is visible, but the strongest visual cue still suggests this attempt counts. Small terrain labels also become difficult to read in portrait.",
+                "next_change": "Put a Practice label beside the rival goal or change the primary action to Serve practice. On narrow screens, prioritize the upcoming crest value and suppress tiny secondary terrain readings."
+              }
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 87,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "Miso sells the disaster beautifully, but the successful catch has all the dramatic weight of a checkmark.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "motion",
+                "evidence": "The uncovered crest has a terrific airborne soup arc, startled face and tilted tray. The covered crest and clean save show nearly the same upright waiter pose as ordinary skating. On a silent first watch, the lid and status badges carry most of the successful action. The smiling customer and heart give the finish a much stronger payoff.",
+                "next_change": "Give Miso a distinct bracing crouch before the crest, a compressed catch under the lid and a relieved recovery silhouette. Preserve the existing delayed Saved! confirmation and reduced-motion option."
+              },
+              {
+                "component": "timing",
+                "evidence": "The paired stripes and corrected spill confirmation make the hazard legible. But the 69% Sunrise receipt marks all five holds On crest while charging losses on every hill. The custom receipt similarly recommends shifting an exact suggested hold that lost 13.5%. Neither tells me which way to shift or whether the loss is unavoidable with that budget.",
+                "next_change": "Distinguish well-timed partial protection from a mistimed hold. When the player matched the suggestion, explain the remaining spill or identify a specific hill worth reallocating lid time to."
+              },
+              {
+                "component": "readability",
+                "evidence": "At 320×480 the main buttons and rival goal remain prominent, but the unranked warning is ordinary text below them. At 480×320 it wraps beneath the controls while Match 100% remains the conspicuous yellow badge. The tiny road labels also lose much of their usefulness at phone scale.",
+                "next_change": "Put a compact Practice · Unranked marker beside the rival goal before serving. On narrow screens, prioritize the upcoming crest value and suppress secondary road numbers that cannot be read comfortably."
+              }
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 8,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The receipt tells me I was ‘On crest’ four times, took away 31% of my soup, then offers the arcade equivalent of a shrug: ‘Try shifting your hold.’",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "timing",
+                "evidence": "The custom route's four exact suggested holds deliver 69% against a 66% goal, with every hold marked ‘On crest’ despite individual losses reaching 13.5%. Sunrise's exact holds similarly deliver 69%, versus 76% in the separate 183 ms delayed run. The recommendations are demonstrably passable, but the feedback fails to distinguish a correctly executed recommendation from a better possible strategy.",
+                "next_change": "Separate crest coverage from spill prevention. For a correctly followed recommendation, identify residual spill and suggest an earlier or later adjustment only when replay simulation verifies an improvement."
+              },
+              {
+                "component": "readability",
+                "evidence": "At 320×480 and 480×320 the rival target and Serve soup button retain prominent competitive styling, while the critical unranked practice reminder sits in smaller text below both controls. The reminder is present, but the visual hierarchy still favors the misleading first impression. Small road-delay labels are also difficult to distinguish in the narrow capture.",
+                "next_change": "Put an explicit Practice badge beside the rival target or label the start button ‘Practice run’ at reduced speed. Suppress secondary road labels when they cannot remain legible, retaining the large upcoming-delay badge."
+              }
+            ]
+          }
+        ],
+        "mean": 88.33
+      },
+      {
+        "round": "1.0.1 replay advice",
+        "game_sha256": "bd0a42139cd067f5683652d63e3941ec41030b74036594881acbb29fbeee1732",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 91,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "The cat gets a beautifully illustrated diner, but my phone gets a timing receipt that expects me to read a miniature spreadsheet.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The narrow receipt packs two ten-second timelines, tiny crest markers, fractional-second measurements and spill percentages into a small panel. The explicit Early release and Late press labels help considerably, but comparing the actual hold edges against the suggested ones still takes careful inspection. In 480×320 landscape the practice warning is clear, while the rival statistics are squeezed against the bottom of the viewport.",
+                "next_change": "Make the receipt's worst bump the visual priority, enlarge its timing comparison and put the remaining numerical breakdown behind an expandable section on narrow screens. Keep the practice warning prominent."
+              }
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "The soup has a beautifully readable panic attack, but on a small phone the player has to look in three different places to figure out when to prevent it.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "In the 375×667 Sunrise capture, the spill callout sits above Miso, the upcoming delay occupies the opposite corner, and Get ready sits beneath the road. The amber hill and timeline help, but the actionable cue competes with the consequence of the previous bump. That's the biggest weakness for a first silent watch. The Practice badge and unranked explanation remain clear in both smaller practice layouts.",
+                "next_change": "Make the upcoming hill itself carry the anticipation cue: introduce a small lid silhouette above the approaching stripe that closes when covered. Keep the numerical delay secondary and retain the timeline for precise timing. Check whether first-time viewers can anticipate the next hold while watching Miso rather than reading the HUD."
+              }
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 8
+            },
+            "roast": "Chromium managed to deliver every drop while dropping 583 ms between frames, which is an uncomfortable trick for a timing game.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The narrow receipt packs two timelines, crest markers, fractional hold durations and spill percentages into a small panel. The custom receipt labels all four holds ‘On crest’ despite losses ranging from 2.0% to 13.5%, making that label less useful for diagnosing mistakes.",
+                "next_change": "Distinguish crest contact from effective coverage, and enlarge the worst-loss row with a clear timing correction on narrow screens."
+              },
+              {
+                "component": "reliability",
+                "evidence": "The cross-engine suite and replay checks are strong, but real-time runs recorded maximum frame gaps of 583 ms in Chromium and 249 ms in Firefox despite 100% deliveries. Scripted success does not establish that a human could read and react through those gaps. Physical phones remain untested.",
+                "next_change": "Instrument long frames against active cover windows and verify cue visibility, input accounting and recovery under stalls on physical phones before claiming consistently smooth timing."
+              }
+            ]
+          }
+        ],
+        "mean": 90.0
+      },
+      {
+        "round": "1.0.1",
+        "game_sha256": "1e966ce75509c6d9f3acb7dda760ba5a52e831f4fae0b2b04db5ab67b3fa89f7",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 91,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 9
+            },
+            "roast": "The cat can explain a spill with one facial expression, but the receipt makes me decode 'Both sides' in tiny print to understand what went wrong.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The phone receipt clearly highlights the worst spill, but labels such as 'Both sides' and 'Before press' require interpretation. At 320×480 the visible receipt ends partway through the first breakdown row, and the 480×320 practice view squeezes the rival's score and timing into small secondary text. The Practice badge and unranked reminder themselves are clear.",
+                "next_change": "Replace ambiguous spill labels with plain instructions such as 'Start earlier and hold longer.' Give the highlighted mistake and its correction priority above the full breakdown on short screens, and increase the secondary text size."
+              }
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 88,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 9,
+              "motion": 8,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 9
+            },
+            "roast": "Miso sells the disaster beautifully, but the customer gives a 69% delivery and a victorious final shift the same heart and ‘Worth the wait!’ punchline.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "motion",
+                "evidence": "The airborne soup, startled expression and tilted tray make the uncovered bump immediately legible. The covered pose is distinct, and the reported knee bend supplies anticipation. But the 69% custom success and 76% shift completion share nearly identical handoff poses, heart and dialogue. The final achievement gets little extra visual payoff on a silent watch. Still frames cannot establish animation fluidity.",
+                "next_change": "Give shift completion its own silhouette: have the customer lift the bowl triumphantly while Miso rolls back into a relieved bow. Keep the smaller heart reaction for ordinary deliveries."
+              },
+              {
+                "component": "readability",
+                "evidence": "The amber road stripes and mint lid read well, but the desktop hillside numbers, receipt annotations and secondary statistics are small. On the custom receipt, ‘Both sides’ appears under every hold without visually identifying which edges leaked. The player must compare tiny differences between two timing tracks to understand the loss.",
+                "next_change": "Mark uncovered portions directly on the receipt tracks with contrasting spill ticks and replace ‘Both sides’ with ‘Before press + after release.’ Enlarge the highlighted worst-hill annotation before adding any more statistics."
+              }
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 8
+            },
+            "roast": "A game about surviving jitter has impeccable replay bookkeeping but still hasn't explained why its own display can freeze for 725 ms.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The receipt's aligned timing tracks and highlighted worst spill are useful, but the narrow-screen tracks make a recommended 0.1-second adjustment only a few pixels wide. 'Both sides' also requires interpretation, especially when exact suggested holds still lose soup.",
+                "next_change": "Label the loss 'Before and after cover' and show the recommended timing adjustment directly against the affected hold, with a magnified comparison when selected."
+              },
+              {
+                "component": "reliability",
+                "evidence": "Cross-engine replay, offline operation, cancellation and injected-stall tests are strong. However, isolated real-time runs recorded 200 ms and 233 ms maximum frame gaps, and concurrent testing reached 725 ms. Scripted perfect scores establish scoring consistency, not whether a human can react to an obscured cue. The stall source remains unresolved and physical phones are untested.",
+                "next_change": "Record cue presentation, input timestamps and frame gaps together during repeated physical-phone and desktop runs. Verify that a stall spanning a cover cue leaves a human a fair opportunity to respond, not merely that recorded inputs replay correctly."
+              }
+            ]
+          }
+        ],
+        "mean": 89.33
       }
     ]
+  },
+  "custom_trace_checks": {
+    "command": "node scripts/custom-balance.mjs",
+    "method": "The same five families of 500 synthetic traces and the same seed in both builds. Each delay is a fixed shift in ticks at 120 Hz. A miss means at least one tested delay failed. Practice routes do not receive a target.",
+    "1.0.0": {
+      "seed": 1725642,
+      "delays": [
+        0,
+        12,
+        22,
+        30
+      ],
+      "groups": {
+        "uniform": {
+          "trials": 500,
+          "practice": 87,
+          "scored": 413,
+          "noInputWins": 7,
+          "missedGoals": 0
+        },
+        "variable": {
+          "trials": 500,
+          "practice": 15,
+          "scored": 485,
+          "noInputWins": 1,
+          "missedGoals": 0
+        },
+        "long": {
+          "trials": 500,
+          "practice": 9,
+          "scored": 491,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "short": {
+          "trials": 500,
+          "practice": 109,
+          "scored": 391,
+          "noInputWins": 23,
+          "missedGoals": 0
+        },
+        "mixed": {
+          "trials": 500,
+          "practice": 2,
+          "scored": 498,
+          "noInputWins": 5,
+          "missedGoals": 1
+        }
+      },
+      "totals": {
+        "trials": 2500,
+        "practice": 222,
+        "scored": 2278,
+        "noInputWins": 36,
+        "missedGoals": 1
+      }
+    },
+    "1.0.1": {
+      "seed": 1725642,
+      "delays": [
+        0,
+        12,
+        22,
+        30
+      ],
+      "groups": {
+        "uniform": {
+          "trials": 500,
+          "practice": 87,
+          "scored": 413,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "variable": {
+          "trials": 500,
+          "practice": 15,
+          "scored": 485,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "long": {
+          "trials": 500,
+          "practice": 9,
+          "scored": 491,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "short": {
+          "trials": 500,
+          "practice": 110,
+          "scored": 390,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "mixed": {
+          "trials": 500,
+          "practice": 4,
+          "scored": 496,
+          "noInputWins": 0,
+          "missedGoals": 0
+        }
+      },
+      "totals": {
+        "trials": 2500,
+        "practice": 225,
+        "scored": 2275,
+        "noInputWins": 0,
+        "missedGoals": 0
+      }
+    }
   }
 }

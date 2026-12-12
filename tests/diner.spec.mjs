@@ -210,7 +210,7 @@ test('challenge round trip includes a watchable run, bad codes and losing tabs l
   await expect(page).not.toHaveURL(/#run=/);
 });
 
-test('a 367ms stalled frame before and during cover costs zero ticks and leaves a byte-identical challenge', async ({
+test('frame gaps before a cue, on Cover! and during a hold preserve the prompt and the entire replay', async ({
   page,
 }) => {
   async function perform(stalled) {
@@ -219,6 +219,12 @@ test('a 367ms stalled frame before and during cover costs zero ticks and leaves 
     await elapse(page, 1700);
     if (stalled) await elapse(page, 367, 367);
     await elapse(page, 250);
+    if (stalled) {
+      await expect(page.locator('#incomingPeak')).toHaveText('Cover!');
+      await elapse(page, 583, 583);
+      await expect(page.locator('#incomingPeak')).toBeVisible();
+      await expect(page.locator('#incomingPeak')).toHaveText('Cover!');
+    }
     await page.keyboard.down('Space');
     await elapse(page, 400);
     const current = () =>
@@ -232,7 +238,15 @@ test('a 367ms stalled frame before and during cover costs zero ticks and leaves 
     await page.keyboard.up('Space');
     await elapse(page, 3100);
     await page.keyboard.down('Space');
-    await elapse(page, 1000);
+    await elapse(page, 400);
+    if (stalled) {
+      const held = await current();
+      await elapse(page, 666, 666);
+      expect(await current()).toEqual(held);
+      await expect(page.locator('#lid')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#incomingPeak')).toHaveText('Covered');
+    }
+    await elapse(page, 600);
     await page.keyboard.up('Space');
     await elapse(page, 5100);
     await mode(page, 'done');

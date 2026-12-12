@@ -152,6 +152,29 @@ test('180 stable random routes and matched routes with a 424 ms bump', () => {
     assert.ok(roundup(simulate(makeTrack(custom(values)))) < 100);
   }
 });
+test('repositioned and wider custom windows beat an open bowl with realistic delays', () => {
+  for (const [values, bare, goal] of [
+    [[575, 120, 40, 800, 85, 575, 40, 800], 61, 66],
+    [[48, 50, 243, 214, 71, 50, 31, 74], 97, 99],
+  ]) {
+    const track = makeTrack(custom(values)),
+      plan = forecast(track);
+    assert.equal(plan.practice, false);
+    assert.equal(plan.bare, bare);
+    assert.equal(plan.goal, goal);
+    for (const delay of [0, 12, 22, 30]) {
+      const run = simulate(track, (tick) =>
+        plan.zones.some((z) => tick >= z.from + delay && tick < z.to + delay),
+      );
+      assert.ok(roundup(run) >= goal);
+      if (bare === 61 && delay === 0) assert.equal(roundup(run), 69);
+    }
+    assert.deepEqual(forecast(makeTrack(custom(values, 'friend'))).zones, plan.zones);
+  }
+  const practice = forecast(makeTrack(custom([50, 47, 78, 211, 41, 435, 510, 211])));
+  assert.equal(practice.practice, true);
+  assert.ok(practice.bare < 100 && practice.zones.length > 0);
+});
 test('3653 daily rounds, Jan 2026 through Dec 2035 inclusive, have fair goals and differing cues', () => {
   const count = {},
     traces = new Set();
