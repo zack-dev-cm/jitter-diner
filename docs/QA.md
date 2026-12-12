@@ -1,12 +1,37 @@
-# Jitter Diner 1.0.1 · Test report
+# Jitter Diner 1.0.2 · Test report
 
-The release game occupies **365,481 bytes**. Open [index.html](../index.html) offline. Its SHA-256 digest is `1e966ce75509c6d9f3acb7dda760ba5a52e831f4fae0b2b04db5ab67b3fa89f7`.
+The release game occupies **365,902 bytes**. Open [index.html](../index.html) offline. Its SHA-256 digest is `b011d6070b54a8e37fb7e3a5d74ba17c98784e881d2e9652844031d6b8562e09`.
 
-**129 automated cases passed without retries** on the release build. This count includes 33 logic checks and 32 scenarios per browser. Additional real-time tests, repeated challenges and simulated play reviews are listed below. The [data file](evidence.json) contains the individual scores, frame measurements, timing sweeps and remaining reviewer concerns.
+**139 automated cases passed in the final run** on the release build. This count includes 37 logic checks and 34 scenarios per browser. Additional real-time tests, repeated challenges and simulated play reviews are listed below. The [data file](evidence.json) contains the individual scores, frame measurements, timing sweeps and remaining reviewer concerns.
+
+## What changed in 1.0.2
+
+A 50 ms tap could vanish if the screen hadn’t refreshed between the press and release. In **Sunrise club**, press at 1.250 s and release at 1.300 s. With a frame at 1.210 s and the next at 1.310 s, the old game recorded **zero ticks** of cover. The new game records **six ticks** and saves two percentage points. The replay is identical to one recorded with frames at both input times.
+
+| Same tap, different screen updates | 1.0.1 | 1.0.2 |
+| --- | ---: | ---: |
+| A frame at each input | 6 ticks · 43% | 6 ticks · 43% |
+| Both inputs between frames | 0 ticks · 41% | 6 ticks · 43% |
+
+A longer hold exposed a second defect. Holding from 1.250 to 1.700 s at 40 frames per second recorded ticks 150–203. At 50 or 100 frames per second it recorded ticks 149–202. Both holds lasted 54 ticks. Comparing only the score or the amount of lid left missed the bug.
+
+The [clock](../src/clock.js) converts frame and input timestamps to integer units. It runs the game up to each input before changing the lid state. The game still uses 120 ticks per second, the same physics, the same 270-tick budget and the same challenge format. A tap shorter than a tick can still use zero ticks if both events land inside one tick. A skipped frame costs no lid time.
+
+We controlled the browser clock and sent keyboard events in Chromium, Firefox and WebKit GTK. Each engine ran eight checks at frame boundaries, including inputs 0.01 ms early or late, and seven more with varied gaps around the input. We compared the covered ticks in the shared replay with those calculated from the input times.
+
+| Correct replay intervals | 1.0.1 | 1.0.2 |
+| --- | ---: | ---: |
+| Frame boundary checks | 12/24 | 24/24 |
+| Checks with varied frame gaps | 9/21 | 21/21 |
+| Total across all three browsers | 21/45 | 45/45 |
+
+In two real-time runs, Chromium captured 12 emulated touch holds and Firefox captured 12 keyboard holds. All 24 appeared in the shared replays. Measured durations ranged from 50 to 100.7 ms. Each recorded length was within one tick of its measured active duration. That tolerance accounts for the start and end falling between ticks. Eight more controlled touch checks covered the lid, the scene, tap-to-toggle, a cancelled touch, overlapping keys and interruptions.
+
+The [browser regressions](../tests/review-regressions.spec.mjs) compare whole challenge codes. The [clock tests](../tests/clock.test.mjs) include stale frame times, practice speed, queued inputs and resuming after a stall. A separate [timing sweep](../tests/clock-sweep.mjs) generated 10,000 runs, half at practice speed, with frame gaps from 3.5 to 125 ms. Across 282,026 press and release events all 9,900,000 ticks matched an independent calculation. The extra comparisons and sweep are outside the 139-case count. These tests check recorded input timing. They cannot measure device input latency or a player’s reaction time.
 
 ## What changed in 1.0.1
 
-Six review scenarios failed in all three browsers on version 1.0.0. We ran the same test file against a clean build of 1.0.1. All 18 checks passed. These checks overlap the [expanded regression suite](../tests/review-regressions.spec.mjs) and count only once in the total above.
+Six review scenarios failed in all three browsers on version 1.0.0. We ran the same test file against clean builds of 1.0.1 and 1.0.2. All 18 checks passed on both. These checks overlap the [expanded regression suite](../tests/review-regressions.spec.mjs) and count only once in the total above.
 
 | What went wrong in 1.0.0 | What the test verifies now |
 | --- | --- |
@@ -27,6 +52,7 @@ Paste **575 120 40 800 85 575 40 800** into **Use my timings**. The four new str
 | --- | ---: | ---: | ---: |
 | 1.0.0 | 61% | 61% pass | 57% miss |
 | 1.0.1 | 66% | 61% miss | 69% pass |
+| 1.0.2 | 66% | 61% miss | 69% pass |
 
 The receipt checks whether moving one hold by 0.1 or 0.2 seconds in either direction saves soup. The change has to improve the worst hill and the final score with the same lid budget. In this example, moving the hold at 4.5 seconds **0.1 seconds later** brings the score to **70%**. The original replay stays intact.
 
@@ -36,6 +62,7 @@ The [custom route sweep](../scripts/custom-balance.mjs) uses 500 traces in each 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1.0.0 | 2,500 | 222 | 2,278 | 36 | 1 |
 | 1.0.1 | 2,500 | 225 | 2,275 | 0 | 0 |
+| 1.0.2 | 2,500 | 225 | 2,275 | 0 | 0 |
 
 For three difficult routes the search found no useful advantage at all four delays. They now open as practice when imported. A friend’s existing challenge on one of those routes still uses their score. The sweep covers these samples and delays only. It cannot predict a player’s success rate.
 
@@ -78,6 +105,7 @@ Three Microsoft TinyTroupe personas reviewed each revision independently. Milo f
 | 1.0.1 scoring and saves | 89 | 87 | 89 | 88.3 |
 | 1.0.1 replay advice | 91 | 90 | 89 | 90.0 |
 | 1.0.1 | 91 | 88 | 89 | 89.3 |
+| 1.0.2 | 90 | 88 | 89 | 89.0 |
 
 ### Five roasts that changed the game
 
@@ -103,21 +131,21 @@ The badge beside Miso previews the delay, then changes to **Cover!** during the 
 
 ### What still needs judgment
 
-The final simulated panel averaged **89.3/100** and reported no blockers. The last three rounds cover the scoring fixes, advice based on replaying a hold, and the revised small-spill receipts. These are subjective judgments. Differences of a few points do not measure a change in human play.
+The 1.0.2 simulated panel averaged **89.0/100** and reported no blockers. These are subjective judgments from screenshots and test results. Small score differences cannot measure a change in human play.
 
-- **Milo** found the Practice badge clear. At 320 × 480 the receipt scrolls before all the rows are visible. On that screen, the first thing to read is the recommended change above the timing bars.
-- **Inez** wanted a distinct handoff animation for finishing the entire shift. An ordinary successful partial delivery and the final successful partial delivery currently share a heart and the same customer line.
-- **All three reviewers** found “Both sides” hard to interpret. It means soup spilled before the lid closed and after it opened. An instruction to simply hold longer could spend more lid time than the player has. The correction above the bars uses the same budget.
-- **Nour** pointed out that a 0.1 second adjustment occupies just a few pixels on a phone. Frame gaps also make player reaction time hard to judge from a recorded replay. A physical phone trial is still needed.
+- **Milo** liked the highlighted spill. At 320 × 480 the first row of the breakdown is only partly visible. The correction appears above the bars, but reading all the numbers still takes a scroll.
+- **Inez** found the airborne spill more expressive than the clean save. A closed lid, check mark and short message carry most of the success cue. The customer reaction comes at the end.
+- **Nour** wanted to know whether a player would actually see a cue during a half-second stall. A correct replay only establishes how the game recorded an input.
+- **All three** wanted a clearer meaning for **Both sides**. The explanation is in **Details** and in the [playing guide](../README.md). Soup escaped before the lid closed and after it opened. On a tight budget, moving one hold may save more than extending it.
 
 ## What ran
 
 | Test | Result |
 | --- | --- |
-| Node.js 22.23.2 | 33 checks across physics, progression, traces, share codes, receipts, storage and sampling |
-| Chromium 160.0.8195.19 | 32/32 browser cases |
-| Firefox 162.0 | 32/32 browser cases |
-| WebKit 27.2 GTK | 32/32 browser cases on a virtual display |
+| Node.js 22.23.2 | 37 checks across the clock, physics, progression, traces, share codes, receipts, storage and sampling |
+| Chromium 160.0.8195.19 | 34/34 browser cases |
+| Firefox 162.0 | 34/34 browser cases |
+| WebKit 27.2 GTK | 34/34 browser cases on a virtual display |
 | Headless WebKit WPE | 15 consecutive challenge cycles in one tab, including an interrupted replay, a full replay and a new score |
 | Automated accessibility | No tagged axe violations across ten states in each of the three browsers |
 | Dependency audit | No advisories reported by npm for the locked packages at test time |
@@ -126,26 +154,28 @@ The browser suite drives the game through the DOM. Most gameplay scenarios advan
 
 | Engine | Input | Score | Average FPS | 95th percentile gap | Largest gap |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Chromium | Emulated phone touch | 100% | 58 | 17 ms | 200 ms |
-| Firefox | Keyboard | 100% | 60 | 17 ms | 33 ms |
-| WebKit | Keyboard | 100% | 59 | 18 ms | 233 ms |
+| Chromium | Emulated phone touch | 100% | 56 | 17 ms | 417 ms |
+| Firefox | Keyboard | 100% | 51 | 17 ms | 467 ms |
+| WebKit | Keyboard | 100% | 55 | 20 ms | 564 ms |
 
 These are single real-time runs on a Linux host. No HTTP requests or script errors occurred during the offline rounds. A separate offline challenge traveled from Chromium to Firefox to WebKit and back to Chromium. Every receiving browser reproduced the score and remaining lid time. Identical controls also produced the same code in Chromium and WebKit.
 
-Six more instrumented games ran while the browser suite was active, three in Chromium and three in Firefox. All six scored 100%. The longest gaps between animation callbacks in the game tab were 420 ms and 725 ms respectively. A separate blank page also paused during some of the Firefox gaps. Other gaps affected only the game tab. The measurements include browser automation callbacks, and the cause remains unresolved.
+Six separate instrumented rounds ran with a second page animating beside the game. All six scored 100%. The largest gaps between animation callbacks in the game tab were 146 ms in Chromium and 549 ms in Firefox. The largest on the other page were 20 ms and 68 ms. One Firefox callback took 549 ms. Some gaps also occurred after short callbacks. These measurements include browser automation code and cannot isolate a cause.
 
-A small comparison on the preceding build used fresh Chromium sessions. The largest gaps were 21 and 253 ms for 1.0.0, 34 and 225 ms for the build with replay advice, and 18 ms for a simple canvas animation. These observations are too few to compare versions reliably. The game protects the simulation clock during a stall. A player can still see a pause.
+The player can still see a pause. The game clock skips frames longer than 145 ms. During the separate 1.0.1 investigation, one gap reached 725 ms and some pauses affected a blank page too. We have not established consistent performance on a physical phone.
 
 ## Bugs and regression checks
 
 - **Clipped labels on small screens.** At 320 × 480 the help control lost its icon and live messages overlapped the gauges. Expanding the receipt also left only 3 pixels below its last line. The compact layout now keeps the help icon, moves the spill alert down and scrolls to leave space after the receipt text. Thirty further checks across ten Chromium viewports kept the practice and spill instructions in view. A separate sweep measured 780 visible elements across 60 screen sizes and four states. It found no clipping or overlaps among the gauges and active alerts. The cross-browser checks require aligned timing tracks, correct crest positions and at least 12 pixels under the expanded receipt text at 375 × 760.
 - **Missed touch release.** Firefox could let the lid run empty when a tap landed on the changing label. The button owns its pointer events. Regression tests tap at three points and check that the budget stays at 2.25 s after release.
-- **Interrupted orders.** Selecting another route could discard a live delivery. Routes now lock for the run. Losing focus pauses and clears all holds. An isolated regular Chrome session switched tabs with Space held, released it elsewhere and returned. The timer stayed at 8.7 s and the budget at 1.77 s until explicit resume.
+- **Interrupted orders.** Selecting another route could discard a live delivery. Routes now lock for the run. Losing focus pauses and clears all holds. An isolated regular Chrome session switched tabs with Space held, released it elsewhere and returned. The timer stayed at 8.9 s and the budget at 1.80 s until explicit resume.
 - **Frame stalls.** A frame gap over 145 ms freezes the simulation for that frame. Stalls totaling 900 ms across consecutive skipped frames trigger pause. We injected 367 ms before a cue, 583 ms on **Cover!**, 367 ms during the first hold and 666 ms during the second. Both the prompt and held state survived their respective pauses. All three engines returned the same challenge bytes and 240 covered ticks as their uninterrupted runs.
 - **Receipt and challenge consistency.** The original charge limit overshot by a tick. The lid now lasts exactly 270 ticks. Edited traces recompute their median. Full-bowl duels use the shorter cover time, with identical times tied. The verdict, cue and retry button agree. Checksums catch copy mistakes. A player can construct their own codes, so the challenge is suitable for casual competition.
 - **Hosting and storage.** Tests cover exactly 16 explicit same-host requests, cancellation, a bad response, blocked audio, denied storage, invalid input, offline play and a 1080 × 1350 receipt download. A hosted sample reflects browser, network and server delay. The game cannot diagnose Wi-Fi quality.
 
 ## Known limits
+
+An earlier attempt ran two suites concurrently while the Linux host was under memory pressure. Two Firefox checks reached the 45-second limit during page setup or navigation. Two WebKit checks in the separate regression suite timed out on the two-tab scenarios. We stopped the overlapping regression run. The first separate run of that file also timed out in Firefox on the two-tab best-score check. The Firefox and WebKit traces both captured one stamp and 100% after reload in that scenario. We counted the timeouts as failures. The final runs passed with a single browser worker, the same time limit and no automatic retries.
 
 During earlier multi-page runs on this Linux host, the **headless WPE WebKit** process crashed inside its native library. A control process cycling through only blank pages crashed in the same library at the same second. The game was unnecessary to reproduce the runner failure. Its root cause remains unresolved. The full suite therefore ran WebKit GTK on an isolated virtual display, with the separate WPE real-time and long-session checks listed above.
 
@@ -164,12 +194,15 @@ npm run test:exchange
 npm run test:soak
 npm run --silent balance
 node scripts/custom-balance.mjs
+node tests/clock-sweep.mjs
 ```
 
-On Linux with Xvfb, the release suite used the following configuration. The WebKit setting selects the windowed implementation. Optional `JITTER_WEBKIT_BINARY` points at a local Playwright WebKit launcher if the default location is unavailable.
+For the final Linux run, we built the game and ran the logic tests first. Then we used one browser worker under Xvfb. The WebKit setting selects the windowed implementation. Optional `JITTER_WEBKIT_BINARY` points at a local Playwright WebKit launcher if the default location is unavailable.
 
 ```sh
-JITTER_WEBKIT_HEADED=1 xvfb-run -a -s "-screen 0 1660x1220x24 -nolisten tcp" npm run check
+npm run build
+npm test
+JITTER_WEBKIT_HEADED=1 xvfb-run -a -s "-screen 0 1660x1220x24 -nolisten tcp" npm run test:browser -- --workers=1
 ```
 
-On this Linux system, npm 12 skipped the esbuild postinstall step. The platform binary installed from the lockfile worked, and a clean rebuild produced the same SHA-256 digest. The simulated review records in [evidence.json](evidence.json) include the pinned TinyTroupe revision, rubric and the panel's scores for all ten builds.
+On this Linux system, npm 12 skipped the esbuild postinstall step. The platform binary installed from the lockfile worked, and a clean rebuild produced the same SHA-256 digest. The simulated review records in [evidence.json](evidence.json) include the pinned TinyTroupe revision, rubric and the panel's scores for all eleven builds.

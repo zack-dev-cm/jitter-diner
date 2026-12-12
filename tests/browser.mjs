@@ -20,6 +20,10 @@ export async function manualFrames(page) {
       return id;
     };
     window.cancelAnimationFrame = (k) => requests.delete(k);
+    // Time can pass between input events without a paint in between.
+    window.deferFrame = (ms) => {
+      now += ms;
+    };
     window.elapse = (ms, maxStep) => {
       while (ms > 0) {
         const dt = Math.min(ms, maxStep);

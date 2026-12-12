@@ -28,6 +28,7 @@ import { setupDialogs } from './dialogs.js';
 import { challenge, duel } from './challenges.js';
 import { Sound } from './audio.js';
 import { createRecords } from './records.js';
+import { createClock } from './clock.js';
 
 const $ = (id) => document.getElementById(id);
 const label = (el, text) => {
@@ -47,9 +48,7 @@ let mode = 'ready',
   friend = null,
   replay = null;
 let frame = 0,
-  prev = 0,
-  stallTime = 0,
-  acc = 0,
+  clock,
   held = false,
   idleClock = 0,
   lastCue = '',
@@ -242,10 +241,8 @@ function resetFeedback() {
   lastZone = -1;
   shownLoss = 0;
   flashUntil = 0;
-  stallTime = 0;
   lastCue = '';
   $('flash').hidden = true;
-  acc = 0;
 }
 function readyLine() {
   const pre = $('slow').checked ? 'Practice speed. ' : '';
@@ -558,28 +555,17 @@ function complete() {
   draw();
   message($('verdict').textContent + '. ' + meta.tip);
 }
+function playTick(covered) {
+  advance(b, replay ? coveredAt(replay.tape, b.tick) : covered, !reduced());
+}
 function runFrame(now) {
   if (mode !== 'playing') return;
-  const elapsed = Math.max(0, now - prev);
-  // Do not consume a player's reaction time while a tab or machine is stalled.
-  if (elapsed > 145) {
-    // A skipped window is never charged to either the skater or the lid.
-    stallTime += elapsed;
-    prev = now;
-    if (stallTime >= 900) {
-      pause();
-      return;
-    }
+  const initial = b.soup;
+  const action = clock.frame(now, playTick);
+  if (action === 'pause') return pause();
+  if (action === 'skip') {
     frame = requestAnimationFrame(runFrame);
     return;
-  }
-  stallTime = 0;
-  acc += (Math.min(elapsed, 125) * HZ * (slow ? 0.65 : 1)) / 1000;
-  prev = now;
-  const initial = b.soup;
-  while (acc >= 1 && b.tick < FINISH) {
-    advance(b, replay ? coveredAt(replay.tape, b.tick) : held, !reduced());
-    acc -= 1;
   }
   if (b.tick >= FINISH) {
     complete();
@@ -600,7 +586,7 @@ function start() {
   slow = $('slow').checked && !replay;
   displayMode('playing');
   draw();
-  prev = performance.now();
+  clock = createClock(performance.now(), slow);
   if (!replay) sound.note(460, 0.16, 0.055, 800);
   frame = requestAnimationFrame(runFrame);
 }
@@ -619,8 +605,7 @@ function resume() {
   if (mode !== 'paused' || $('dialog').open) return;
   displayMode('playing');
   $('run').focus({ preventScroll: true });
-  prev = performance.now();
-  stallTime = 0;
+  clock.resume(performance.now());
   frame = requestAnimationFrame(runFrame);
 }
 function exitReplay() {
@@ -669,10 +654,12 @@ const clear = bindControls({
   pausedByUser: modeClick,
   interrupt: pause,
   change(on) {
-    if (on && activeInput()) {
-      if (!held) sound.close();
-      held = true;
-    } else held = false;
+    const next = on && activeInput();
+    if (next !== held && mode === 'playing' && !replay) {
+      clock.input(performance.now(), next);
+      if (next) sound.close();
+    }
+    held = next;
     if (b) coverUI();
   },
   toggle: locking,

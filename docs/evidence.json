@@ -1,36 +1,36 @@
 {
   "scope": "Isolated Linux browser testing and simulated reviews. No physical phone or human trial.",
-  "game": "Jitter Diner 1.0.1",
-  "sha256": "1e966ce75509c6d9f3acb7dda760ba5a52e831f4fae0b2b04db5ab67b3fa89f7",
-  "file_size_bytes": 365481,
+  "game": "Jitter Diner 1.0.2",
+  "sha256": "b011d6070b54a8e37fb7e3a5d74ba17c98784e881d2e9652844031d6b8562e09",
+  "file_size_bytes": 365902,
   "automated_tests": {
-    "node": 33,
+    "node": 37,
     "browsers": {
-      "chromium": 32,
-      "firefox": 32,
-      "webkit": 32
+      "chromium": 34,
+      "firefox": 34,
+      "webkit": 34
     },
     "retries": 0,
     "layout_checks_per_engine": 40,
     "axe_states_per_engine": 10,
     "repeated_challenges_in_one_webkit_page": 15,
-    "configuration": "Playwright 1.66.0, Chromium and Firefox headless, WebKit GTK on a virtual X display. The WPE runtime failed separately on repeated empty pages.",
+    "configuration": "Playwright 1.66.0 with one worker. Chromium and Firefox ran headless. WebKit GTK ran on a virtual X display. Headless WPE ran the single-page checks.",
     "live_runs": [
       {
         "engine": "chromium",
         "version": "160.0.8195.19",
         "input": "emulated touch",
-        "elapsed": 13889,
+        "elapsed": 12654,
         "inputs": [
           "true",
           "false",
           "true",
           "false"
         ],
-        "count": 705,
-        "fps": 58,
+        "count": 707,
+        "fps": 56,
         "p95ms": 17,
-        "worst": 200,
+        "worst": 417,
         "over50ms": 3,
         "score": "100%",
         "msg": "Served! · 100%",
@@ -42,18 +42,18 @@
         "engine": "webkit",
         "version": "27.2",
         "input": "keyboard",
-        "elapsed": 12369,
+        "elapsed": 14271,
         "inputs": [
           "true",
           "false",
           "true",
           "false"
         ],
-        "count": 712,
-        "fps": 59,
-        "p95ms": 18,
-        "worst": 233,
-        "over50ms": 5,
+        "count": 723,
+        "fps": 55,
+        "p95ms": 20,
+        "worst": 564,
+        "over50ms": 6,
         "score": "100%",
         "msg": "Served! · 100%",
         "sound": "true",
@@ -64,18 +64,18 @@
         "engine": "firefox",
         "version": "162.0",
         "input": "keyboard",
-        "elapsed": 11875,
+        "elapsed": 13781,
         "inputs": [
           "true",
           "false",
           "true",
           "false"
         ],
-        "count": 707,
-        "fps": 60,
+        "count": 688,
+        "fps": 51,
         "p95ms": 17,
-        "worst": 33,
-        "over50ms": 0,
+        "worst": 467,
+        "over50ms": 8,
         "score": "100%",
         "msg": "Served! · 100%",
         "sound": "true",
@@ -162,8 +162,8 @@
       }
     ],
     "real_tab_switch": {
-      "timer_before_and_after": "8.7s",
-      "cover_before_and_after": "1.77s",
+      "timer_before_and_after": "8.9s",
+      "cover_before_and_after": "1.80s",
       "paused": true,
       "held": false
     },
@@ -179,24 +179,24 @@
       "overlaps_or_clipping": 0
     },
     "earlier_real_time_build": {
-      "sha256": "bd0a42139cd067f5683652d63e3941ec41030b74036594881acbb29fbeee1732",
+      "sha256": "1e966ce75509c6d9f3acb7dda760ba5a52e831f4fae0b2b04db5ab67b3fa89f7",
       "results": [
         {
           "engine": "chromium",
           "version": "160.0.8195.19",
           "input": "emulated touch",
-          "elapsed": 14336,
+          "elapsed": 13889,
           "inputs": [
             "true",
             "false",
             "true",
             "false"
           ],
-          "count": 712,
-          "fps": 51,
+          "count": 705,
+          "fps": 58,
           "p95ms": 17,
-          "worst": 583,
-          "over50ms": 5,
+          "worst": 200,
+          "over50ms": 3,
           "score": "100%",
           "msg": "Served! · 100%",
           "sound": "true",
@@ -207,18 +207,18 @@
           "engine": "webkit",
           "version": "27.2",
           "input": "keyboard",
-          "elapsed": 11986,
+          "elapsed": 12369,
           "inputs": [
             "true",
             "false",
             "true",
             "false"
           ],
-          "count": 732,
-          "fps": 62,
+          "count": 712,
+          "fps": 59,
           "p95ms": 18,
-          "worst": 33,
-          "over50ms": 0,
+          "worst": 233,
+          "over50ms": 5,
           "score": "100%",
           "msg": "Served! · 100%",
           "sound": "true",
@@ -229,18 +229,18 @@
           "engine": "firefox",
           "version": "162.0",
           "input": "keyboard",
-          "elapsed": 12348,
+          "elapsed": 11875,
           "inputs": [
             "true",
             "false",
             "true",
             "false"
           ],
-          "count": 695,
-          "fps": 57,
+          "count": 707,
+          "fps": 60,
           "p95ms": 17,
-          "worst": 249,
-          "over50ms": 3,
+          "worst": 33,
+          "over50ms": 0,
           "score": "100%",
           "msg": "Served! · 100%",
           "sound": "true",
@@ -259,7 +259,8 @@
       "test_file_sha256": "e7c18132ee04203ce572094b3c0c6eb8e93e9ed147e967e991a40f7f3d8afd9a",
       "1.0.0_failed": 18,
       "1.0.1_passed": 18,
-      "note": "Same original scenarios on clean builds. These overlap the expanded browser suite and are excluded from the total of 129."
+      "1.0.2_passed": 18,
+      "note": "Same original scenarios on clean builds. These overlap the expanded browser suite and are excluded from the total of 139."
     },
     "additional_instruction_checks": {
       "engine": "chromium",
@@ -398,22 +399,22 @@
             "round": 1,
             "score": "100%",
             "sound": false,
-            "max_game_gap": 420,
-            "max_blank_gap": 21
+            "max_game_gap": 25,
+            "max_blank_gap": 18
           },
           {
             "round": 2,
             "score": "100%",
             "sound": true,
-            "max_game_gap": 68,
+            "max_game_gap": 36,
             "max_blank_gap": 20
           },
           {
             "round": 3,
             "score": "100%",
             "sound": true,
-            "max_game_gap": 18,
-            "max_blank_gap": 20
+            "max_game_gap": 146,
+            "max_blank_gap": 19
           }
         ],
         "firefox": [
@@ -421,22 +422,22 @@
             "round": 1,
             "score": "100%",
             "sound": false,
-            "max_game_gap": 725,
-            "max_blank_gap": 608
+            "max_game_gap": 549,
+            "max_blank_gap": 21
           },
           {
             "round": 2,
             "score": "100%",
             "sound": true,
-            "max_game_gap": 453,
-            "max_blank_gap": 38
+            "max_game_gap": 19,
+            "max_blank_gap": 19
           },
           {
             "round": 3,
             "score": "100%",
             "sound": true,
-            "max_game_gap": 344,
-            "max_blank_gap": 21
+            "max_game_gap": 222,
+            "max_blank_gap": 68
           }
         ]
       }
@@ -533,6 +534,605 @@
           "score": "100%"
         }
       ]
+    },
+    "game_clock": {
+      "method": "On Sunrise club we dispatched Space down and up with a controlled animation clock. Times are relative to the run start. Each interval lists the first covered tick and the first uncovered tick thereafter. Empty means no lid ticks. Each browser returned identical results for the same schedule. The expected index is the integer part of elapsed milliseconds times 120 divided by 1000.",
+      "engines": [
+        "Chromium",
+        "Firefox",
+        "WebKit GTK"
+      ],
+      "source": "1.0.1 on the public site and 1.0.2 offline. These extra probes overlap the automated suite and do not contribute to its count.",
+      "on_frame": [
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 25,
+          "1.0.1": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 10,
+          "1.0.1": {
+            "ticks": [
+              149,
+              203
+            ],
+            "score": 46,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 20,
+          "1.0.1": {
+            "ticks": [
+              149,
+              203
+            ],
+            "score": 46,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 16.666667,
+          "1.0.1": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 6.944444,
+          "1.0.1": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1699.989999999998,
+          "frame_step_ms": 10,
+          "1.0.1": {
+            "ticks": [
+              149,
+              203
+            ],
+            "score": 46,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              203
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1249.9900000000052,
+          "release_ms": 1700,
+          "frame_step_ms": 10,
+          "1.0.1": {
+            "ticks": [
+              149,
+              203
+            ],
+            "score": 46,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              149,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250.0099999999948,
+          "release_ms": 1700.0099999999948,
+          "frame_step_ms": 10,
+          "1.0.1": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        }
+      ],
+      "between_frames": [
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 25,
+          "last_frame_at_or_before_press_ms": 1250,
+          "last_frame_at_or_before_release_ms": 1700,
+          "1.0.1": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 50,
+          "last_frame_at_or_before_press_ms": 1210,
+          "last_frame_at_or_before_release_ms": 1660,
+          "1.0.1": {
+            "ticks": [
+              145,
+              199
+            ],
+            "score": 45,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1700,
+          "frame_step_ms": 50,
+          "last_frame_at_or_before_press_ms": 1210,
+          "last_frame_at_or_before_release_ms": 1699,
+          "1.0.1": {
+            "ticks": [
+              145,
+              203
+            ],
+            "score": 46,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              204
+            ],
+            "score": 46,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1300,
+          "frame_step_ms": 100,
+          "last_frame_at_or_before_press_ms": 1210,
+          "last_frame_at_or_before_release_ms": 1210,
+          "1.0.1": {
+            "ticks": [],
+            "score": 41,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              156
+            ],
+            "score": 43,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1300,
+          "frame_step_ms": 100,
+          "last_frame_at_or_before_press_ms": 1250,
+          "last_frame_at_or_before_release_ms": 1300,
+          "1.0.1": {
+            "ticks": [
+              150,
+              156
+            ],
+            "score": 43,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              156
+            ],
+            "score": 43,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1250,
+          "release_ms": 1255,
+          "frame_step_ms": 50,
+          "last_frame_at_or_before_press_ms": 1240,
+          "last_frame_at_or_before_release_ms": 1240,
+          "1.0.1": {
+            "ticks": [],
+            "score": 41,
+            "matches_expected": true
+          },
+          "1.0.2": {
+            "ticks": [],
+            "score": 41,
+            "matches_expected": true
+          }
+        },
+        {
+          "press_ms": 1255,
+          "release_ms": 1260,
+          "frame_step_ms": 50,
+          "last_frame_at_or_before_press_ms": 1240,
+          "last_frame_at_or_before_release_ms": 1240,
+          "1.0.1": {
+            "ticks": [],
+            "score": 41,
+            "matches_expected": false
+          },
+          "1.0.2": {
+            "ticks": [
+              150,
+              151
+            ],
+            "score": 42,
+            "matches_expected": true
+          }
+        }
+      ],
+      "irregular_frames": {
+        "command": "node tests/clock-sweep.mjs",
+        "seed": 1397708112,
+        "rounds": 10000,
+        "edges": 282026,
+        "ticks": 9900000,
+        "normal": 5000,
+        "practice": 5000,
+        "mismatches": 0
+      },
+      "controlled_touch": {
+        "engine": "Chromium",
+        "viewport": "375x760",
+        "method": "Emulated touch with controlled frame times. The interruption pauses and resumes before a paint. The freeze case places both events in an interval the game skips. The cancellation closes for 50 ms before a pointer cancellation. The overlap releases a finger while a keyboard key is still down. Latched uses two taps.",
+        "runs": [
+          {
+            "key": "reference",
+            "intervals": [
+              {
+                "from": 150,
+                "to": 156
+              }
+            ],
+            "used": 6,
+            "score": 43
+          },
+          {
+            "key": "lid",
+            "intervals": [
+              {
+                "from": 150,
+                "to": 156
+              }
+            ],
+            "used": 6,
+            "score": 43
+          },
+          {
+            "key": "scene",
+            "intervals": [
+              {
+                "from": 150,
+                "to": 156
+              }
+            ],
+            "used": 6,
+            "score": 43
+          },
+          {
+            "key": "cancel",
+            "intervals": [
+              {
+                "from": 150,
+                "to": 156
+              }
+            ],
+            "used": 6,
+            "score": 43
+          },
+          {
+            "key": "overlap",
+            "intervals": [
+              {
+                "from": 150,
+                "to": 156
+              }
+            ],
+            "used": 6,
+            "score": 43
+          },
+          {
+            "key": "interrupt",
+            "intervals": [],
+            "used": 0,
+            "score": 41
+          },
+          {
+            "key": "freeze",
+            "intervals": [],
+            "used": 0,
+            "score": 41
+          },
+          {
+            "key": "latched",
+            "intervals": [
+              {
+                "from": 150,
+                "to": 156
+              }
+            ],
+            "used": 6,
+            "score": 43
+          }
+        ]
+      },
+      "short_holds": {
+        "method": "Separate real-time tests captured down and up events before the game handled them. For each hold we measured elapsed milliseconds, subtracted any time in skipped frames, applied the 125 ms cap and compared with the lid ticks decoded from the replay. The two input endpoints can fall between tick boundaries.",
+        "runs": [
+          {
+            "engine": "chromium",
+            "input": "touch",
+            "lid_ticks": 124,
+            "holds": [
+              {
+                "duration_ms": 83.3,
+                "active_duration_in_ticks": 9.996,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 82.6,
+                "active_duration_in_ticks": 9.912,
+                "recorded_ticks": 9
+              },
+              {
+                "duration_ms": 79.4,
+                "active_duration_in_ticks": 9.528,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 100.7,
+                "active_duration_in_ticks": 12.084,
+                "recorded_ticks": 12
+              },
+              {
+                "duration_ms": 88.4,
+                "active_duration_in_ticks": 10.608,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 87.9,
+                "active_duration_in_ticks": 10.548,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 77.9,
+                "active_duration_in_ticks": 9.348,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 100.3,
+                "active_duration_in_ticks": 12.036,
+                "recorded_ticks": 12
+              },
+              {
+                "duration_ms": 78.9,
+                "active_duration_in_ticks": 9.468,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 88.1,
+                "active_duration_in_ticks": 10.572,
+                "recorded_ticks": 11
+              },
+              {
+                "duration_ms": 83.7,
+                "active_duration_in_ticks": 10.044,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 83.1,
+                "active_duration_in_ticks": 9.972,
+                "recorded_ticks": 10
+              }
+            ]
+          },
+          {
+            "engine": "firefox",
+            "input": "keyboard",
+            "lid_ticks": 86,
+            "holds": [
+              {
+                "duration_ms": 53,
+                "active_duration_in_ticks": 6.36,
+                "recorded_ticks": 6
+              },
+              {
+                "duration_ms": 50,
+                "active_duration_in_ticks": 6,
+                "recorded_ticks": 6
+              },
+              {
+                "duration_ms": 65,
+                "active_duration_in_ticks": 7.8,
+                "recorded_ticks": 8
+              },
+              {
+                "duration_ms": 60,
+                "active_duration_in_ticks": 7.2,
+                "recorded_ticks": 8
+              },
+              {
+                "duration_ms": 50,
+                "active_duration_in_ticks": 6,
+                "recorded_ticks": 6
+              },
+              {
+                "duration_ms": 52,
+                "active_duration_in_ticks": 6.24,
+                "recorded_ticks": 6
+              },
+              {
+                "duration_ms": 85,
+                "active_duration_in_ticks": 10.2,
+                "recorded_ticks": 10
+              },
+              {
+                "duration_ms": 69,
+                "active_duration_in_ticks": 8.28,
+                "recorded_ticks": 8
+              },
+              {
+                "duration_ms": 50,
+                "active_duration_in_ticks": 6,
+                "recorded_ticks": 6
+              },
+              {
+                "duration_ms": 52,
+                "active_duration_in_ticks": 6.24,
+                "recorded_ticks": 7
+              },
+              {
+                "duration_ms": 55,
+                "active_duration_in_ticks": 6.6,
+                "recorded_ticks": 7
+              },
+              {
+                "duration_ms": 70,
+                "active_duration_in_ticks": 8.4,
+                "recorded_ticks": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "earlier_test_runs": {
+      "description": "An earlier attempt ran two suites concurrently on the same Linux host. They shared memory and CPU. The machine experienced memory pressure. Four tests reached the 45 second timeout before the auxiliary run was stopped. A separate run of the review file reached the same limit on the Firefox two-tab test. Both two-tab best score traces contained the correct score at the point of timeout. The final runs used one worker per suite and the original timeout. Automatic retries were disabled.",
+      "firefox": [
+        "setting up a page for viewport tests",
+        "page navigation for custom input tests"
+      ],
+      "webkit_gtk": [
+        "two-tab best score in the auxiliary suite",
+        "two-tab UTC rollover in the auxiliary suite"
+      ],
+      "attempts": {
+        "main_overlap": {
+          "timed_out": 2,
+          "passed": 100
+        },
+        "review_overlap": {
+          "timed_out": 2,
+          "passed": 14,
+          "interrupted": 1,
+          "not_run": 1,
+          "score_read_at_timeout": {
+            "stamps": "1 / 5",
+            "best": "100%"
+          }
+        },
+        "review_first_serial": {
+          "timed_out": 1,
+          "passed": 17,
+          "score_read_at_timeout": {
+            "stamps": "1 / 5",
+            "best": "100%"
+          }
+        }
+      }
     }
   },
   "balance": {
@@ -3053,12 +3653,117 @@
           }
         ],
         "mean": 89.33
+      },
+      {
+        "round": "1.0.2",
+        "game_sha256": "b011d6070b54a8e37fb7e3a5d74ba17c98784e881d2e9652844031d6b8562e09",
+        "reviews": [
+          {
+            "reviewer": "Milo",
+            "role": "Impatient mobile playtester and accessibility specialist",
+            "score": 90,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 10,
+              "reliability": 8
+            },
+            "roast": "The game can account for a hundredth of a second of spilled soup, but its browser tests still occasionally lose half a second of the picture.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The phone receipt highlights the worst spill effectively, but the timing marks are tiny and 'Both sides' needs an explanation. At 320×480 the first receipt view barely reaches the first bump row, leaving the actionable breakdown below the fold.",
+                "next_change": "Put the worst bump and its plain-language correction immediately beneath the score. Replace 'Both sides' with 'Pressed late and released early' where applicable, and make additional receipt content visibly scrollable."
+              },
+              {
+                "component": "reliability",
+                "evidence": "The corrected input clock, cross-engine replay checks and offline tests are convincing. However, real-time automated runs recorded frame gaps of 417–564 ms, with another Firefox run reaching 549 ms against 68 ms on the accompanying blank tab. Accurate scoring through a stall does not guarantee a beginner sees the cue. The cause remains unresolved, and physical-phone performance is unverified.",
+                "next_change": "Profile long frames around cover cues on physical phones, including a lower-end device. Measure whether players actually receive enough visible warning and consider pausing or resynchronizing after disruptive stalls."
+              }
+            ]
+          },
+          {
+            "reviewer": "Inez",
+            "role": "Animation director for tiny independent games and visual comedy",
+            "score": 88,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 8,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 8
+            },
+            "roast": "Miso gets a glorious airborne soup catastrophe, but the clean save gets a little green label when it deserves an equally funny piece of acting.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "motion",
+                "evidence": "The uncovered crest has a terrific silhouette: splayed skates, startled eyes and a big orange arc. The covered and saved frames communicate success mainly through the lid, checkmark and text. The reported knee anticipation is promising, and the customer heart is a lovely finish, but the successful mid-run reaction is less expressive on a silent watch.",
+                "next_change": "Give the clean landing a distinct squash, relieved expression and tiny tray recovery before returning to skating. Keep the next hazard unobstructed and respect reduced motion."
+              },
+              {
+                "component": "readability",
+                "evidence": "The narrow stage wisely drops secondary readings, but the phone receipt still packs two timing tracks, crest marks and three columns into a small space. The custom receipt repeats 'Both sides' for four different losses, leaving the headline to explain the actionable correction.",
+                "next_change": "Enlarge the selected mistake on the timing tracks and replace 'Both sides' with 'Spilled before and after cover' in an expanded explanation for that row."
+              },
+              {
+                "component": "reliability",
+                "evidence": "The deterministic replay checks and final three-engine suites are strong. Nevertheless, real-time runs recorded gaps of 417–564 ms, and a further Firefox game-tab gap reached 549 ms against 68 ms in the blank tab. Correct input recording cannot restore a visual cue missed during a stall. The cause and physical-phone behavior remain unverified.",
+                "next_change": "Profile the longest game-only stalls and capture cue visibility on physical phones before claiming consistently smooth play. Preserve the existing replay and stall regression tests."
+              }
+            ]
+          },
+          {
+            "reviewer": "Nour",
+            "role": "Skeptical arcade designer who reviews browser reliability and data visualizations",
+            "score": 89,
+            "breakdown": {
+              "first_minute": 9,
+              "art": 10,
+              "motion": 9,
+              "timing": 9,
+              "replay": 9,
+              "input": 9,
+              "readability": 8,
+              "layout": 9,
+              "data": 9,
+              "reliability": 8
+            },
+            "roast": "The game can account for every 8.33 ms input tick while leaving the player staring at the same frame for over half a second.",
+            "blockers": [],
+            "observations": [
+              {
+                "component": "readability",
+                "evidence": "The 320×480 receipt shows only the beginning of the first bump row before the viewport ends. The timing chart is clear, but the actual loss diagnosis requires scrolling. 'Both sides' also needs an explanation to distinguish a short hold from a misplaced one.",
+                "next_change": "Put the worst bump's loss and plain-language diagnosis directly beneath the score. Use 'Spilled before press and after release' rather than 'Both sides'."
+              },
+              {
+                "component": "reliability",
+                "evidence": "Real-time runs recorded maximum frame gaps of 417–564 ms despite good 95th-percentile pacing. Additional 1.0.2 Firefox runs reached 549 ms against 68 ms in the blank tabs. Input preservation and deterministic replay are exceptionally well tested, but neither establishes that a human saw the cue in time. The cause remains unresolved.",
+                "next_change": "Instrument frame gaps against cue onset and presentation, isolate rendering work during the spikes, and repeat on physical phones. Verify that a stalled frame cannot consume most of a player's visible response window."
+              }
+            ]
+          }
+        ],
+        "mean": 89.0
       }
     ]
   },
   "custom_trace_checks": {
     "command": "node scripts/custom-balance.mjs",
-    "method": "The same five families of 500 synthetic traces and the same seed in both builds. Each delay is a fixed shift in ticks at 120 Hz. A miss means at least one tested delay failed. Practice routes do not receive a target.",
+    "method": "Five families of 500 synthetic traces, using the same seed across releases. Each delay is a fixed shift in ticks at 120 Hz. A miss means at least one tested delay failed. Practice routes do not receive a target.",
     "1.0.0": {
       "seed": 1725642,
       "delays": [
@@ -3113,6 +3818,59 @@
       }
     },
     "1.0.1": {
+      "seed": 1725642,
+      "delays": [
+        0,
+        12,
+        22,
+        30
+      ],
+      "groups": {
+        "uniform": {
+          "trials": 500,
+          "practice": 87,
+          "scored": 413,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "variable": {
+          "trials": 500,
+          "practice": 15,
+          "scored": 485,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "long": {
+          "trials": 500,
+          "practice": 9,
+          "scored": 491,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "short": {
+          "trials": 500,
+          "practice": 110,
+          "scored": 390,
+          "noInputWins": 0,
+          "missedGoals": 0
+        },
+        "mixed": {
+          "trials": 500,
+          "practice": 4,
+          "scored": 496,
+          "noInputWins": 0,
+          "missedGoals": 0
+        }
+      },
+      "totals": {
+        "trials": 2500,
+        "practice": 225,
+        "scored": 2275,
+        "noInputWins": 0,
+        "missedGoals": 0
+      }
+    },
+    "1.0.2": {
       "seed": 1725642,
       "delays": [
         0,

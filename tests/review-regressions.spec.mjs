@@ -1,8 +1,8 @@
-// Regression cases from the review of v1.0.0. Drive the same controls as a player.
+// Regression cases from release reviews. Drive the same controls as a player.
 import { test, expect } from '@playwright/test';
 import { open, manualFrames, serve, tap, mode, elapse } from './browser.mjs';
 import { makeTrack, orders, custom, HZ, FINISH } from '../src/track.js';
-import { simulate, forecast } from '../src/physics.js';
+import { simulate, forecast, heldIntervals } from '../src/physics.js';
 import { challenge, decode } from '../src/challenges.js';
 
 const cafe = makeTrack(orders[0]);
@@ -10,6 +10,59 @@ const code = (both) =>
   challenge(cafe, simulate(cafe, (j) => (j >= 234 && j < 354) || (both && j >= 726 && j < 846)).tape);
 const original = code(false);
 const replacement = code(true);
+
+test('the same 1250–1700 ms hold produces identical ticks at different frame rates', async ({
+  page,
+}) => {
+  await start(page);
+  await page.locator('[data-route="dawn"]').click();
+  let reference;
+  for (const step of [25, 10, 20]) {
+    await tap(page, reference ? 'again' : 'run');
+    await elapse(page, 1250, step);
+    await page.keyboard.down('Space');
+    await elapse(page, 450, step);
+    await page.keyboard.up('Space');
+    await elapse(page, 10500);
+    await mode(page, 'done');
+    await tap(page, 'send');
+    const token = await page.inputValue('#outgoing');
+    const round = decode(token);
+    expect(heldIntervals(round.tape), step + ' ms frames').toEqual([{ from: 150, to: 204 }]);
+    expect(round.used).toBe(54);
+    if (reference) expect(token).toBe(reference);
+    reference = token;
+    await tap(page, 'close');
+  }
+});
+
+test('a 50 ms tap between paints spends six ticks and produces the same replay', async ({ page }) => {
+  await start(page);
+  await page.locator('[data-route="dawn"]').click();
+  let reference;
+  for (const defer of [false, true]) {
+    await tap(page, defer ? 'again' : 'run');
+    await elapse(page, 1210);
+    const wait = (ms) =>
+      defer ? page.evaluate((time) => window.deferFrame(time), ms) : elapse(page, ms);
+    await wait(40);
+    await page.keyboard.down('Space');
+    await wait(50);
+    await page.keyboard.up('Space');
+    await elapse(page, 10);
+    await elapse(page, 10700);
+    await mode(page, 'done');
+    await tap(page, 'send');
+    const token = await page.inputValue('#outgoing');
+    const round = decode(token);
+    expect(heldIntervals(round.tape)).toEqual([{ from: 150, to: 156 }]);
+    expect(round.used).toBe(6);
+    if (reference) expect(token).toBe(reference);
+    reference = token;
+    await tap(page, 'close');
+  }
+});
+
 async function start(p, url = '/') {
   await p.bringToFront();
   await open(p, url);
